@@ -104,7 +104,12 @@ test.describe('Bowerly deep flows', () => {
 
   test('a hand paid bill: mark paid, edit the due day, undo still works', async ({ page }) => {
     const problems = watchConsole(page);
-    // Due three months ago and monthly since; tracked from four months ago, so three are overdue.
+    // Due on the 5th from three months ago, monthly; tracked from four months ago. Three or four due
+    // dates have passed, depending on whether this month's 5th (and later the 20th) has gone by.
+    const today = new Date().getDate();
+    const unpaid = (n: number) => `${n} due dates unpaid`;
+    const onFifth = 3 + (today > 5 ? 1 : 0);
+    const onTwentieth = 3 + (today > 20 ? 1 : 0);
     const created = new Date();
     created.setMonth(created.getMonth() - 4);
     await seed(page, state([{ id: 'r', name: 'Rent', price: 1200, kind: 'bill', autopay: false, firstBillDate: monthsAgo(3, 5), createdAt: created.toISOString(), categoryId: 'cat_housing', emoji: '🏠' }]));
@@ -125,11 +130,11 @@ test.describe('Bowerly deep flows', () => {
     const fmt = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(`${d}T12:00:00`));
     await expect(page.getByTestId('paid-through-row')).toContainText(fmt(monthsAgo(3, 20)));
     expect(paidOnce).toContain(fmt(monthsAgo(3, 5)));
-    await expect(page.getByTestId('overdue-count')).toHaveText('2 due dates unpaid');
+    await expect(page.getByTestId('overdue-count')).toHaveText(unpaid(onTwentieth - 1));
     await page.getByTestId('action-undo-paid').click();
     await expect(page.getByTestId('paid-through-row')).toContainText('Not yet');
-    await expect(page.getByTestId('overdue-count')).toHaveText('3 due dates unpaid');
-    expect(overdueText).toBe('3 due dates unpaid');
+    await expect(page.getByTestId('overdue-count')).toHaveText(unpaid(onTwentieth));
+    expect(overdueText).toBe(unpaid(onFifth));
     expect(problems).toEqual([]);
   });
 

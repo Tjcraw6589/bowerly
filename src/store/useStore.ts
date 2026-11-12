@@ -6,13 +6,13 @@ import { BUILT_IN_CATEGORIES, mergeBuiltInCategories, OTHER_CATEGORY_ID } from '
 import { newId } from '@/lib/ids';
 import { canAddActiveSubscription } from '@/lib/limits';
 import { detectDeviceLocale } from '@/lib/locale';
-import { paidThroughAfterMarking, paidThroughAfterReschedule, paidThroughAfterUndo, paidThroughOnResume } from '@/lib/payments';
+import { isManualBill, owedOnPauseDay, paidThroughAfterMarking, paidThroughAfterReschedule, paidThroughAfterUndo, paidThroughOnResume, scheduleAnchor, settledOnResume } from '@/lib/payments';
 import { chargesWhileStopped } from '@/lib/stats';
 import type { Category, Meta, Settings, Subscription, SubscriptionDraft, SubscriptionStatus } from '@/lib/types';
 
 /** Internal storage key; never shown to users and kept stable so saved data survives renames. */
 export const STORAGE_KEY = 'subtally-store';
-export const STORE_VERSION = 2;
+export const STORE_VERSION = 3;
 
 interface PersistedState {
   subscriptions?: Partial<Subscription>[];
@@ -37,6 +37,24 @@ export function migrateState(persisted: unknown, fromVersion: number): Persisted
       ...s,
     }));
     state.categories = mergeBuiltInCategories(state.categories ?? [...BUILT_IN_CATEGORIES]);
+  }
+  if (fromVersion < 3) {
+    // v2 -> v3: 1.0 did not record when an item was paused or cancelled, so the best known stop day
+    // was its last change. Freeze that now, before any edit in 1.1 can move updatedAt.
+    // Hand-paid bills also get whether they still owed something on that day, so a schedule edit made
+    // while paused in 1.1 cannot change what resuming settles.
+    state.subscriptions = (state.subscriptions ?? []).map((s) => {
+      if (!s.status || s.status === 'active' || s.pausedAt) return s;
+      const pausedAt = s.cancelledAt ?? s.updatedAt ?? null;
+      let owedAtPause: boolean | null = null;
+      try {
+        const day = pausedAt ? new Date(pausedAt) : null;
+        if (day && !Number.isNaN(day.getTime()) && s.firstBillDate && s.cycle) owedAtPause = owedOnPauseDay(s as Subscription, day);
+      } catch {
+        owedAtPause = null;
+      }
+      return { ...s, pausedAt, owedAtPause };
+    });
   }
   return state;
 }
@@ -104,6 +122,15 @@ function nowISO(): string {
   return new Date().toISOString();
 }
 
+/**
+ * Charges that fell while an item was off and are now skipped. A hand-paid bill whose pause-time dates
+ * are kept owed on resume (something was unpaid before the pause) skips nothing: those dates still count
+ * once the user marks them paid.
+ */
+function skippedOnResume(s: Subscription, now: Date): number {
+  return isManualBill(s) ? settledOnResume(s, now) : chargesWhileStopped(s, now);
+}
+
 function activeCount(subs: readonly Subscription[]): number {
   return subs.filter((s) => s.status === 'active').length;
 }
@@ -146,8 +173,29 @@ export const useStore = create<StoreState>()(
               notes: (patch.notes ?? s.notes).trim(),
               updatedAt: nowISO(),
             };
-            // A new due day keeps the bills already marked paid as paid.
-            return { ...next, paidThrough: paidThroughAfterReschedule(s, next) };
+            // Switching to autopay (or to a subscription) keeps the paid date, so switching back later does
+            // not lose bills paid ahead. Only hand-paid bills use it.
+            if (!isManualBill(next) && patch.paidThrough === null) next.paidThrough = s.paidThrough;
+            // A paid date typed in on purpose is taken as it is and becomes the new starting point.
+            if (patch.paidThrough !== undefined && patch.paidThrough !== s.paidThrough && isManualBill(s) && isManualBill(next)) {
+              return { ...next, scheduleBefore: null };
+            }
+            const scheduleChanged =
+              s.firstBillDate !== next.firstBillDate || s.cycle.every !== next.cycle.every || s.cycle.unit !== next.cycle.unit;
+            const becomesManual = !isManualBill(s) && isManualBill(next);
+            if (!scheduleChanged && !becomesManual) return next;
+            // Work from the last real payment, not from an earlier edit's estimate (see scheduleAnchor),
+            // so a chain of edits cannot drift and changing the schedule back restores it exactly.
+            const anchor = scheduleAnchor(s);
+            const paidThrough = paidThroughAfterReschedule(anchor, { ...next, paidThrough: anchor.paidThrough }, new Date());
+            const keepAnchor = isManualBill(anchor) && isManualBill(next) && !becomesManual;
+            return {
+              ...next,
+              paidThrough,
+              scheduleBefore: keepAnchor
+                ? { firstBillDate: anchor.firstBillDate, cycle: anchor.cycle, paidThrough: anchor.paidThrough, mappedTo: paidThrough }
+                : null,
+            };
           }),
         }));
       },
@@ -166,7 +214,8 @@ export const useStore = create<StoreState>()(
         ) {
           return { ok: false, reason: 'limit' };
         }
-        const stamp = nowISO();
+        const now = new Date();
+        const stamp = now.toISOString();
         set({
           subscriptions: state.subscriptions.map((s) =>
             s.id === id
@@ -174,13 +223,15 @@ export const useStore = create<StoreState>()(
                   ...s,
                   status,
                   cancelledAt: status === 'cancelled' ? stamp : null,
-                  // pausedAt holds when charging stopped (paused or cancelled). Remember it, and on resume how many
-                  // charges were skipped, and on resume how many charges were skipped,
-                  // so "paid so far" does not count months it was paused.
+                  // pausedAt holds when charging stopped (paused or cancelled). On resume, the charges skipped
+                  // while it was off are remembered so "paid so far" does not count them.
                   pausedAt: status === 'active' ? null : s.status === 'active' ? stamp : (s.pausedAt ?? s.cancelledAt ?? s.updatedAt),
-                  skippedCharges: status === 'active' ? (s.skippedCharges ?? 0) + chargesWhileStopped(s, new Date()) : (s.skippedCharges ?? 0),
+                  skippedCharges: status === 'active' ? (s.skippedCharges ?? 0) + skippedOnResume(s, now) : (s.skippedCharges ?? 0),
+                  // Hand-paid bills: whether anything was still owed at the moment it stopped, so a later edit
+                  // of the schedule cannot change what resuming settles.
+                  owedAtPause: status === 'active' ? null : s.status === 'active' ? owedOnPauseDay(s, now) : (s.owedAtPause ?? null),
                   // Due dates that passed while a hand-paid bill was paused or cancelled are not owed.
-                  paidThrough: status === 'active' ? paidThroughOnResume(s, new Date()) : s.paidThrough,
+                  paidThrough: status === 'active' ? paidThroughOnResume(s, now) : s.paidThrough,
                   updatedAt: stamp,
                 }
               : s,
@@ -273,7 +324,15 @@ export const useStore = create<StoreState>()(
             skippedForLimit += 1;
             continue;
           }
-          subs.push({ ...draft, id: newId(), createdAt: stamp, updatedAt: stamp });
+          // A paused or cancelled row gets a fixed stop day now, so later edits cannot move it.
+          const pausedAt = draft.status === 'active' ? null : (draft.pausedAt ?? draft.cancelledAt ?? stamp);
+          // It was never active in this app, so nothing was owed here when it stopped.
+          const owedAtPause = draft.status === 'active' ? null : false;
+          // A restored bill paid by hand is tracked from its paid date, so a backup that was already overdue
+          // stays overdue instead of hiding everything before today.
+          const paidDay = isManualBill({ ...draft, id: '', createdAt: stamp, updatedAt: stamp }) && draft.paidThrough ? new Date(`${draft.paidThrough}T00:00:00`) : null;
+          const createdAt = paidDay && !Number.isNaN(paidDay.getTime()) && paidDay.toISOString() < stamp ? paidDay.toISOString() : stamp;
+          subs.push({ ...draft, pausedAt, owedAtPause, id: newId(), createdAt, updatedAt: stamp });
           imported += 1;
         }
         set({ categories, subscriptions: subs });

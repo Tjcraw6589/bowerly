@@ -56,6 +56,21 @@ export interface Subscription {
   pausedAt?: string | null;
   /** Charges skipped during past pauses or cancellations, so "paid so far" leaves them out. */
   skippedCharges?: number;
+  /** Hand-paid bills: whether something was still owed when it was paused or cancelled (decides what resuming settles). */
+  owedAtPause?: boolean | null;
+  /**
+   * Hand-paid bills: the schedule and paid date from just before the last schedule edit, and what that
+   * edit set paidThrough to. Changing the schedule back restores the old paid date exactly.
+   */
+  scheduleBefore?: ScheduleSnapshot | null;
+}
+
+export interface ScheduleSnapshot {
+  firstBillDate: string;
+  cycle: BillingCycle;
+  paidThrough: string | null;
+  /** paidThrough right after the edit; if it has changed since (marked paid or undone), the snapshot no longer applies. */
+  mappedTo: string | null;
 }
 
 export type SubscriptionDraft = Omit<Subscription, 'id' | 'createdAt' | 'updatedAt'>;

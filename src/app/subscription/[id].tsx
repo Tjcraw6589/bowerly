@@ -20,7 +20,7 @@ import { findCategory } from '@/lib/categories';
 import { formatDate, parseISODate, relativeDayLabel, upcomingBillDates } from '@/lib/dates';
 import { amountText, eventLabel, nextChargeHeading, paymentMethodLabel } from '@/lib/labels';
 import { cycleLabel, cycleShortLabel, formatMoney, monthlyCost, yearlyCost } from '@/lib/money';
-import { isDatePaid, isManualBill, overdueCount, overdueDates } from '@/lib/payments';
+import { isDatePaid, isManualBill, overdueCount, overdueDates, paidThroughAfterUndo } from '@/lib/payments';
 import { isOnTrial, nextEvent, paidToDate } from '@/lib/stats';
 import { successHaptic } from '@/services/haptics';
 import { useStore } from '@/store/useStore';
@@ -175,7 +175,7 @@ export default function SubscriptionDetailScreen() {
                 style={styles.flex}
                 testID="action-mark-paid"
               />
-              {sub.paidThrough ? (
+              {sub.paidThrough && paidThroughAfterUndo(sub) !== sub.paidThrough ? (
                 <Button label="Undo" variant="secondary" onPress={() => undoPaid(sub.id)} testID="action-undo-paid" />
               ) : null}
             </View>

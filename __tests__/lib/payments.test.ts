@@ -34,6 +34,9 @@ function rent(overrides = {}) {
 
 const iso = (d: Date | null) => (d ? toISODate(d) : null);
 
+/** The day schedule edits happen in the reschedule tests (only matters when a bill becomes paid by hand). */
+const EDIT_DAY = new Date(2026, 10, 12);
+
 describe('manual bills', () => {
   test('only bills without autopay count as paid by hand', () => {
     expect(isManualBill(rent())).toBe(true);
@@ -198,6 +201,14 @@ describe('resuming a paused hand-paid bill', () => {
     expect(paidThroughOnResume(sameDay, TODAY)).toBeNull();
   });
 
+  test('a bill paused on its due day, before it was paid, still owes that day', () => {
+    // Paid through 1 Aug, paused on 1 Sep (its due day) without paying, resumed today.
+    const onDueDay = paused({ pausedAt: local('2026-09-01T18:00') });
+    expect(paidThroughOnResume(onDueDay, TODAY)).toBe('2026-08-01');
+    // Paid on the due day and then paused: the pause months are settled as usual.
+    expect(paidThroughOnResume(paused({ paidThrough: '2026-09-01', pausedAt: local('2026-09-01T18:00') }), TODAY)).toBe('2026-10-01');
+  });
+
   test('nothing due during the pause leaves paidThrough alone; other kinds are untouched', () => {
     expect(paidThroughOnResume(paused({ paidThrough: '2026-10-01', updatedAt: local('2026-10-05T12:00') }), TODAY)).toBe('2026-10-01');
     expect(paidThroughOnResume(paused({ autopay: true, paidThrough: null }), TODAY)).toBeNull();
@@ -213,7 +224,7 @@ describe('editing the schedule of a hand paid bill', () => {
   test('moving the due day later keeps August paid', () => {
     const before = base();
     const after = { ...before, firstBillDate: '2026-08-20' };
-    const paid = paidThroughAfterReschedule(before, after);
+    const paid = paidThroughAfterReschedule(before, after, EDIT_DAY);
     expect(paid).toBe('2026-08-20');
     const moved = { ...after, paidThrough: paid };
     expect(overdueDates(moved, TODAY).map(iso)).toEqual(['2026-09-20', '2026-10-20']);
@@ -221,22 +232,182 @@ describe('editing the schedule of a hand paid bill', () => {
 
   test('moving the due day earlier keeps the same number paid', () => {
     const before = { ...base(), firstBillDate: '2026-08-20', paidThrough: '2026-09-20' };
-    expect(paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-08-05' })).toBe('2026-09-05');
+    expect(paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-08-05' }, EDIT_DAY)).toBe('2026-09-05');
   });
 
-  test('changing how often it repeats keeps the count too', () => {
+  test('changing how often it repeats keeps the time that was paid for', () => {
+    // Monthly rent paid through 5 Sep covers until 4 Oct. Switched to every 2 weeks from 5 Aug
+    // (5 Aug, 19 Aug, 2 Sep, 16 Sep, 30 Sep, 14 Oct...): everything up to 30 Sep is covered, 14 Oct is not.
     const before = { ...base(), paidThrough: '2026-09-05' };
-    expect(paidThroughAfterReschedule(before, { ...before, cycle: { every: 2, unit: 'week' as const } })).toBe('2026-08-19');
+    expect(paidThroughAfterReschedule(before, { ...before, cycle: { every: 2, unit: 'week' as const } }, EDIT_DAY)).toBe('2026-09-30');
+  });
+
+  test('typing the next due date as the first due date never marks future months paid', () => {
+    // Release review example A: added 10 Mar, due on the 1st, paid through 1 Nov; first due date changed to 15 Nov.
+    const before = makeSub({ kind: 'bill', autopay: false, firstBillDate: '2026-03-01', createdAt: local('2026-03-10T10:00'), paidThrough: '2026-11-01' });
+    const paid = paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-11-15' }, EDIT_DAY);
+    expect(paid).toBe('2026-11-15');
+    expect(iso(nextUnpaidDue({ ...before, firstBillDate: '2026-11-15', paidThrough: paid }, new Date(2026, 10, 12)))).toBe('2026-12-15');
+    // Typing a date a month later marks none of the new dates paid (the old date is kept so moving back restores it).
+    for (const later of ['2026-12-15', '2028-01-01']) {
+      const moved = { ...before, firstBillDate: later };
+      const kept = paidThroughAfterReschedule(before, moved, EDIT_DAY);
+      expect(iso(nextUnpaidDue({ ...moved, paidThrough: kept }, new Date(2026, 10, 12)))).toBe(later);
+    }
+  });
+
+  test('moving the due day earlier in the month does not mark next month paid', () => {
+    // Release review example B: added 10 Mar, due on the 10th, paid through 10 Nov; due day moved to the 1st.
+    const before = makeSub({ kind: 'bill', autopay: false, firstBillDate: '2026-03-10', createdAt: local('2026-03-10T10:00'), paidThrough: '2026-11-10' });
+    const paid = paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-03-01' }, EDIT_DAY);
+    expect(paid).toBe('2026-11-01');
+    expect(iso(nextUnpaidDue({ ...before, firstBillDate: '2026-03-01', paidThrough: paid }, new Date(2026, 10, 12)))).toBe('2026-12-01');
+  });
+
+  test('never marks a date past the old next due date as paid, for any new first date', () => {
+    const before = makeSub({ kind: 'bill', autopay: false, firstBillDate: '2026-01-05', createdAt: local('2026-01-02T10:00'), paidThrough: '2026-10-05' });
+    for (let day = 0; day < 400; day += 3) {
+      const first = new Date(2026, 0, 1 + day);
+      const firstIso = iso(first)!;
+      for (const cycle of [{ every: 1, unit: 'month' as const }, { every: 1, unit: 'week' as const }, { every: 3, unit: 'month' as const }, { every: 1, unit: 'year' as const }]) {
+        const result = paidThroughAfterReschedule(before, { ...before, firstBillDate: firstIso, cycle }, EDIT_DAY);
+        if (result !== null) expect(result < '2026-11-05').toBe(true);
+      }
+    }
   });
 
   test('leaves it alone when the schedule did not change or the date was set on purpose', () => {
     const before = base();
-    expect(paidThroughAfterReschedule(before, { ...before, name: 'Flat' })).toBe('2026-08-05');
-    expect(paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-08-20', paidThrough: null })).toBeNull();
+    expect(paidThroughAfterReschedule(before, { ...before, name: 'Flat' }, EDIT_DAY)).toBe('2026-08-05');
+    expect(paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-08-20', paidThrough: null }, EDIT_DAY)).toBeNull();
   });
 
-  test('a paid date from before tracking started counts as nothing paid', () => {
+  test('a paid date from before tracking started still counts as nothing paid, and survives a round trip', () => {
+    // Added 2 July; June was before tracking, so the June date it maps to changes nothing.
     const before = { ...base(), firstBillDate: '2026-06-05', paidThrough: '2026-06-05' };
-    expect(paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-06-20' })).toBeNull();
+    const moved = { ...before, firstBillDate: '2026-06-20' };
+    const paid = paidThroughAfterReschedule(before, moved, EDIT_DAY);
+    expect(paid).toBe('2026-06-20');
+    expect(overdueDates({ ...moved, paidThrough: paid }, TODAY)).toEqual(overdueDates({ ...moved, paidThrough: null }, TODAY));
+    expect(paidThroughAfterReschedule({ ...moved, paidThrough: paid }, { ...moved, paidThrough: paid, firstBillDate: '2026-06-05' }, EDIT_DAY)).toBe('2026-06-05');
+  });
+
+  // Breaks found by the second release review (11 Nov 2026), kept as regression tests.
+  const monthly = (first: string, paidThrough: string, created = '2026-03-01T10:00') =>
+    makeSub({ kind: 'bill', autopay: false, firstBillDate: first, createdAt: local(created), paidThrough });
+
+  test('moving the due day later in the month keeps that month paid, whatever the month', () => {
+    const oct = monthly('2026-03-01', '2026-10-01');
+    const moved = { ...oct, firstBillDate: '2026-03-16' };
+    const paid = paidThroughAfterReschedule(oct, moved, EDIT_DAY);
+    expect(paid).toBe('2026-10-16');
+    expect(overdueDates({ ...moved, paidThrough: paid }, new Date(2026, 9, 20))).toEqual([]);
+    // Every month of the year, 5th to 20th and 5th to 28th: the paid month's new date is paid.
+    for (let m = 0; m < 12; m++) {
+      const paidOn = iso(new Date(2026, m, 5))!;
+      const before = monthly('2026-01-05', paidOn, '2026-01-02T10:00');
+      for (const day of [20, 28]) {
+        expect(paidThroughAfterReschedule(before, { ...before, firstBillDate: `2026-01-${day}` }, EDIT_DAY)).toBe(iso(new Date(2026, m, day)));
+      }
+    }
+  });
+
+  test('moving the due day earlier keeps the paid month, not the next one', () => {
+    const before = monthly('2026-03-20', '2026-11-20', '2026-03-10T10:00');
+    const paid = paidThroughAfterReschedule(before, { ...before, firstBillDate: '2026-03-01' }, EDIT_DAY);
+    expect(paid).toBe('2026-11-01');
+    expect(iso(nextUnpaidDue({ ...before, firstBillDate: '2026-03-01', paidThrough: paid }, new Date(2026, 10, 25)))).toBe('2026-12-01');
+  });
+
+  test('changing the due day and changing it back restores what was paid', () => {
+    const original = monthly('2026-03-01', '2026-10-01');
+    const moved = { ...original, firstBillDate: '2026-03-16' };
+    const step1 = { ...moved, paidThrough: paidThroughAfterReschedule(original, moved, EDIT_DAY) };
+    const back = { ...step1, firstBillDate: '2026-03-01' };
+    expect(paidThroughAfterReschedule(step1, back, EDIT_DAY)).toBe('2026-10-01');
+  });
+
+  test('a weekly bill moved from Monday to Friday keeps that week paid', () => {
+    const before = makeSub({ kind: 'bill', autopay: false, cycle: { every: 1, unit: 'week' }, firstBillDate: '2026-10-05', createdAt: local('2026-10-01T10:00'), paidThrough: '2026-11-09' });
+    const moved = { ...before, firstBillDate: '2026-10-09' };
+    const paid = paidThroughAfterReschedule(before, moved, EDIT_DAY);
+    expect(paid).toBe('2026-11-13');
+    expect(overdueDates({ ...moved, paidThrough: paid }, new Date(2026, 10, 14))).toEqual([]);
+  });
+
+  test('a yearly fee switched to monthly keeps the year it paid for', () => {
+    const before = makeSub({ kind: 'bill', autopay: false, cycle: { every: 1, unit: 'year' }, firstBillDate: '2026-01-05', createdAt: local('2025-12-01T10:00'), paidThrough: '2026-01-05' });
+    const moved = { ...before, cycle: { every: 1, unit: 'month' as const } };
+    const paid = paidThroughAfterReschedule(before, moved, EDIT_DAY);
+    expect(paid).toBe('2026-12-05');
+    expect(overdueDates({ ...moved, paidThrough: paid }, new Date(2026, 10, 12))).toEqual([]);
+  });
+
+  // Breaks found by the third release review round (12 Nov 2026), kept as regression tests.
+  test('a yearly fee whose date moves into another month keeps this year paid', () => {
+    const yearly = (first: string, paid: string) =>
+      makeSub({ kind: 'bill', autopay: false, cycle: { every: 1, unit: 'year' }, firstBillDate: first, createdAt: local('2024-12-01T00:00'), paidThrough: paid });
+    const a = yearly('2025-01-31', '2026-01-31');
+    expect(paidThroughAfterReschedule(a, { ...a, firstBillDate: '2025-02-01' }, EDIT_DAY)).toBe('2026-02-01');
+    const b = yearly('2025-01-15', '2026-01-15');
+    const moved = { ...b, firstBillDate: '2025-03-15' };
+    const paid = paidThroughAfterReschedule(b, moved, EDIT_DAY);
+    expect(paid).toBe('2026-03-15');
+    expect(overdueDates({ ...moved, paidThrough: paid }, EDIT_DAY)).toEqual([]);
+  });
+
+  test('changing the due day to before the bill was added and back keeps it paid', () => {
+    const rent = makeSub({ kind: 'bill', autopay: false, firstBillDate: '2026-10-15', createdAt: local('2026-10-10T09:00'), paidThrough: '2026-10-15' });
+    const early = { ...rent, firstBillDate: '2026-10-05' };
+    const step1 = { ...early, paidThrough: paidThroughAfterReschedule(rent, early, EDIT_DAY) };
+    const back = { ...step1, firstBillDate: '2026-10-15' };
+    expect(paidThroughAfterReschedule(step1, back, EDIT_DAY)).toBe('2026-10-15');
+  });
+
+  test('every 2 weeks, Monday to the Sunday before and back, restores the paid fortnight', () => {
+    const bill = makeSub({ kind: 'bill', autopay: false, cycle: { every: 2, unit: 'week' }, firstBillDate: '2026-10-12', createdAt: local('2026-10-01T10:00'), paidThrough: '2026-11-09' });
+    const sunday = { ...bill, firstBillDate: '2026-10-11' };
+    const step1 = { ...sunday, paidThrough: paidThroughAfterReschedule(bill, sunday, EDIT_DAY) };
+    expect(overdueDates(step1, EDIT_DAY)).toEqual([]);
+    const back = { ...step1, firstBillDate: '2026-10-12' };
+    const restored = paidThroughAfterReschedule(step1, back, EDIT_DAY);
+    expect(restored).toBe('2026-11-09');
+    expect(overdueDates({ ...back, paidThrough: restored }, EDIT_DAY)).toEqual([]);
+  });
+
+  test('any due day change and back restores exactly what was paid, and never pays a later period', () => {
+    const cycles = [
+      { every: 1, unit: 'month' as const },
+      { every: 2, unit: 'month' as const },
+      { every: 3, unit: 'month' as const },
+      { every: 1, unit: 'year' as const },
+      { every: 1, unit: 'week' as const },
+      { every: 2, unit: 'week' as const },
+      { every: 10, unit: 'day' as const },
+    ];
+    for (const cycle of cycles) {
+      for (let shift = -40; shift <= 40; shift += 3) {
+        for (const paidOn of ['2024-02-29', '2026-01-31', '2026-10-01', '2026-11-30']) {
+          const original = makeSub({ kind: 'bill', autopay: false, cycle, firstBillDate: paidOn, createdAt: local('2020-01-01T00:00'), paidThrough: paidOn });
+          const start = new Date(`${paidOn}T12:00:00`);
+          const movedFirst = iso(new Date(start.getFullYear(), start.getMonth(), start.getDate() + shift))!;
+          const moved = { ...original, firstBillDate: movedFirst };
+          const step1 = paidThroughAfterReschedule(original, moved, EDIT_DAY);
+          // Never on or after the old schedule's next due date.
+          if (step1) {
+            const oldNext = nextUnpaidDue(original, new Date(`${paidOn}T12:00:00`));
+            expect(step1 < iso(oldNext)!).toBe(true);
+          }
+          // Moving back restores it exactly, through the remembered schedule or the period rule alone.
+          const snapshot = { firstBillDate: original.firstBillDate, cycle: original.cycle, paidThrough: original.paidThrough, mappedTo: step1 };
+          const back = paidThroughAfterReschedule({ ...moved, paidThrough: step1, scheduleBefore: snapshot }, { ...moved, paidThrough: step1, firstBillDate: paidOn }, EDIT_DAY);
+          expect([cycle, shift, paidOn, back]).toEqual([cycle, shift, paidOn, paidOn]);
+          if (step1) {
+            const backByRule = paidThroughAfterReschedule({ ...moved, paidThrough: step1 }, { ...moved, paidThrough: step1, firstBillDate: paidOn }, EDIT_DAY);
+            expect([cycle, shift, paidOn, backByRule]).toEqual([cycle, shift, paidOn, paidOn]);
+          }
+        }
+      }
+    }
   });
 });

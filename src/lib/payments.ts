@@ -92,30 +92,99 @@ export function paidThroughAfterUndo(item: Subscription): string | null {
   // The last due date on or before paidThrough. Usually paidThrough is that date itself, but after
   // the due date is edited it can fall between due dates; undo must still un-mark one due date.
   const idx = nextBillIndex(first, item.cycle, addDays(paid, 1)) - 1;
-  if (idx <= 0) return null;
+  // No due date on the current schedule is marked paid (the schedule starts after paidThrough): there is
+  // nothing to undo, and the old date is kept so changing the schedule back can still restore it.
+  if (idx < 0) return item.paidThrough;
+  if (idx === 0) return null;
   const previous = nthBillDate(first, item.cycle, idx - 1);
   return previous.getTime() < trackingStart(item).getTime() ? null : toISODate(previous);
 }
 
 /**
- * When the due day or how often a hand-paid bill repeats is edited, keep how many tracked due
- * dates were already paid rather than the old date. Paying August's rent on the 5th and then
- * moving the due day to the 20th must not make 20 August look unpaid.
+ * The fixed period a date falls in, for a schedule repeating every `every` units: calendar months in
+ * blocks of `every` (so monthly = each calendar month, quarterly = Jan to Mar, Apr to Jun...), calendar
+ * years in blocks of `every`, Monday-based weeks in blocks of `every`, or days in blocks of `every`.
+ * Blocks are counted from a fixed starting point, so a schedule has exactly one due date per block.
  */
-export function paidThroughAfterReschedule(before: Subscription, after: Subscription): string | null {
-  if (!isManualBill(after) || !before.paidThrough) return after.paidThrough;
-  const sameSchedule = before.firstBillDate === after.firstBillDate && before.cycle.every === after.cycle.every && before.cycle.unit === after.cycle.unit;
-  if (sameSchedule || after.paidThrough !== before.paidThrough) return after.paidThrough;
-  const oldFirst = parseISODate(before.firstBillDate);
+function periodOf(d: Date, cycle: Subscription['cycle']): number {
+  let index: number;
+  if (cycle.unit === 'month') index = d.getFullYear() * 12 + d.getMonth();
+  else if (cycle.unit === 'year') index = d.getFullYear();
+  else if (cycle.unit === 'week') {
+    const monday = addDays(d, -((d.getDay() + 6) % 7));
+    index = Math.floor(daysBetween(new Date(2000, 0, 3), monday) / 7); // 3 Jan 2000 was a Monday
+  } else index = daysBetween(new Date(2000, 0, 1), d);
+  return Math.floor(index / cycle.every);
+}
+
+/** The last due date strictly before `date`, or null. */
+function lastDueBefore(first: Date, cycle: Subscription['cycle'], date: Date): Date | null {
+  const n = nextBillIndex(first, cycle, startOfDay(date)) - 1;
+  return n >= 0 ? nthBillDate(first, cycle, n) : null;
+}
+
+/**
+ * What paidThrough becomes when a hand-paid bill is edited:
+ *
+ * - It becomes paid by hand (autopay turned off, or a subscription turned into a bill): the past was
+ *   paid automatically, so everything due before today counts as paid. No sudden overdue list.
+ * - Only the due day moved (same "how often"): each due date belongs to a fixed period (a calendar
+ *   month for monthly bills, a year for yearly, a week for weekly, fixed blocks for every 2 weeks or
+ *   quarterly), and the paid period stays paid. Rent paid on 1 October, due day moved to the 16th:
+ *   16 October is paid. From the 20th to the 1st: 1 November is paid, 1 December is not. A schedule has
+ *   one due date per period, so moving the day back always restores exactly what was paid, and nothing
+ *   after the paid period is ever marked paid.
+ * - "How often" changed: the time the last payment covered (until the day before the old schedule's
+ *   next due date) stays paid. A yearly fee paid in January covers the monthly dates until next January.
+ *
+ * A paidThrough before tracking started is kept as it is: it counts as nothing paid, but changing the
+ * day back can still restore it.
+ */
+export function paidThroughAfterReschedule(before: Subscription, after: Subscription, today: Date): string | null {
+  if (!isManualBill(after)) return after.paidThrough;
   const newFirst = parseISODate(after.firstBillDate);
+  if (!newFirst) return after.paidThrough;
+  if (!isManualBill(before)) {
+    const settled = lastDueBefore(newFirst, after.cycle, today);
+    const kept = paidThroughDate(after);
+    if (!settled) return after.paidThrough;
+    return kept && kept.getTime() >= settled.getTime() ? after.paidThrough : toISODate(settled);
+  }
+  if (after.paidThrough !== before.paidThrough) return after.paidThrough;
+  const sameCycle = before.cycle.every === after.cycle.every && before.cycle.unit === after.cycle.unit;
+  if (sameCycle && before.firstBillDate === after.firstBillDate) return after.paidThrough;
+  if (!before.paidThrough) return after.paidThrough;
+  const oldFirst = parseISODate(before.firstBillDate);
   const paid = paidThroughDate(before);
-  if (!oldFirst || !newFirst || !paid) return after.paidThrough;
-  const start = trackingStart(before);
-  // Tracked due dates the user had marked paid under the old schedule.
-  const paidCount = nextBillIndex(oldFirst, before.cycle, addDays(paid, 1)) - nextBillIndex(oldFirst, before.cycle, start);
-  if (paidCount <= 0) return null;
-  const firstTracked = nextBillIndex(newFirst, after.cycle, start);
-  return toISODate(nthBillDate(newFirst, after.cycle, firstTracked + paidCount - 1));
+  if (!oldFirst || !paid) return after.paidThrough;
+  if (sameCycle) {
+    // The one new due date in the paid date's period, if the new schedule has started by then.
+    const period = periodOf(paid, after.cycle);
+    const n = nextBillIndex(newFirst, after.cycle, paid);
+    for (const candidate of [n - 1, n, n + 1]) {
+      if (candidate >= 0 && periodOf(nthBillDate(newFirst, after.cycle, candidate), after.cycle) === period) return toISODate(nthBillDate(newFirst, after.cycle, candidate));
+    }
+    // The new schedule starts after that period, so none of its dates are paid. Keep the old date:
+    // it marks nothing on the new schedule, and moving the day back still finds it.
+    void n;
+    return before.paidThrough;
+  }
+  // How often changed: keep the time the last payment covered.
+  const paidPeriodEnd = nthBillDate(oldFirst, before.cycle, nextBillIndex(oldFirst, before.cycle, addDays(paid, 1)));
+  const covered = lastDueBefore(newFirst, after.cycle, paidPeriodEnd);
+  return covered ? toISODate(covered) : null;
+}
+
+/**
+ * The state a schedule edit should start from: the schedule and paid date at the last real payment
+ * action (mark paid, undo, a resume, or the bill becoming paid by hand), not the estimate left by an
+ * earlier edit. So a chain of edits is always one step from a real payment and rounding cannot add up,
+ * and changing the schedule back to that one restores its paid date exactly.
+ */
+export function scheduleAnchor(item: Subscription): Subscription {
+  const snap = item.scheduleBefore;
+  if (!snap || snap.mappedTo !== item.paidThrough) return item;
+  return { ...item, firstBillDate: snap.firstBillDate, cycle: snap.cycle, paidThrough: snap.paidThrough, scheduleBefore: null };
 }
 
 /**
@@ -133,14 +202,41 @@ export function paidThroughOnResume(item: Subscription, now: Date): string | nul
   if (!first || Number.isNaN(changed.getTime())) return item.paidThrough;
   const since = startOfDay(changed);
   const today = startOfDay(now);
-  if (overdueDates({ ...item, status: 'active' }, since).length > 0) return item.paidThrough;
+  // Anything unpaid that was due on or before the pause day was owed before the pause, so nothing is
+  // settled. (A bill paused on its due day, before it was paid, still owes that day's amount.) The answer
+  // recorded when it was paused wins, so editing the schedule while paused cannot change it.
+  const owed = item.owedAtPause ?? owedOnPauseDay(item, since);
+  if (owed) return item.paidThrough;
   const idx = nextBillIndex(first, item.cycle, today) - 1;
   if (idx < 0) return item.paidThrough;
   const last = nthBillDate(first, item.cycle, idx);
-  if (last.getTime() < since.getTime()) return item.paidThrough;
+  if (last.getTime() <= since.getTime()) return item.paidThrough;
   const paid = paidThroughDate(item);
   if (paid && last.getTime() <= paid.getTime()) return item.paidThrough;
   return toISODate(last);
+}
+
+/** True when a hand-paid bill still owed something due on or before `pauseDay` (that day included). */
+export function owedOnPauseDay(item: Subscription, pauseDay: Date): boolean {
+  if (!isManualBill(item)) return false;
+  return overdueDates({ ...item, status: 'active' }, addDays(startOfDay(pauseDay), 1)).length > 0;
+}
+
+/**
+ * How many due dates resuming settles (marks as not owed): the dates after both paidThrough and the
+ * pause day, up to the new paidThrough. Zero when resuming settles nothing.
+ */
+export function settledOnResume(item: Subscription, now: Date): number {
+  const first = parseISODate(item.firstBillDate);
+  const next = paidThroughOnResume(item, now);
+  if (!first || !next || next === item.paidThrough) return 0;
+  const changed = new Date(item.pausedAt ?? item.cancelledAt ?? item.updatedAt);
+  const since = Number.isNaN(changed.getTime()) ? null : startOfDay(changed);
+  const paid = paidThroughDate(item);
+  const from = [since, paid].filter((d): d is Date => d !== null).reduce((a, b) => (a.getTime() > b.getTime() ? a : b), new Date(0));
+  const end = parseISODate(next);
+  if (!end) return 0;
+  return Math.max(0, nextBillIndex(first, item.cycle, addDays(end, 1)) - nextBillIndex(first, item.cycle, addDays(from, 1)));
 }
 
 /** True when the given due date has been marked paid. */
