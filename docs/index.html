@@ -3,27 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bowerly Legal</title>
+<title>Bowerly | Bill Tracker and Subscription Reminders for iPhone</title>
+<meta name="description" content="Track bills, renewals and free trials on your iPhone. Get reminders and see upcoming costs offline. Start free with up to 10 active bills and subscriptions.">
+<link rel="canonical" href="https://tjcraw6589.github.io/bowerly/">
+<meta name="apple-itunes-app" content="app-id=6827302207">
+<meta name="theme-color" content="#f8f7ef">
+<meta property="og:title" content="Bowerly | Know what’s due next">
+<meta property="og:description" content="Bills and subscriptions in one place. No bank login or account required.">
+<meta property="og:image" content="https://tjcraw6589.github.io/bowerly/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
-  :root { color-scheme: light dark; --bg:#F6F5F0; --fg:#14201A; --muted:#5B6B63; --link:#1F7A5C; --card:#FFFFFF; --border:#E0E5DF; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0F1613; --fg:#F2F5F1; --muted:#A6B3AA; --link:#4CC39A; --card:#182019; --border:#2B372F; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-  article { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-  h1 { font-size: 28px; letter-spacing: -0.5px; margin: 0 0 8px; }
-  h2 { font-size: 20px; margin: 28px 0 8px; }
-  h3 { font-size: 17px; margin: 20px 0 6px; }
-  p, li { color: var(--fg); }
-  a { color: var(--link); word-break: break-all; }
-  footer { color: var(--muted); font-size: 13px; margin-top: 24px; text-align: center; }
+*{box-sizing:border-box}
+:root{--ink:#102e26;--green:#166647;--paper:#f8f7ef;--gold:#ffcf6a;--line:#d7dbcd}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ae5e17;outline-offset:5px}
+.wrap{width:min(1140px,90%);margin:auto}
+header,nav,footer,.brand,.choices,.cta{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:24px 0;gap:20px}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:750;font-size:25px;letter-spacing:-1px;gap:10px}
+.brand img{border-radius:11px;width:39px;height:39px}
+nav{gap:clamp(18px,4vw,40px);font-weight:600;font-size:15px}
+nav a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:5%;padding:48px 0 68px}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-weight:750;font-size:12px;color:var(--green)}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:1.02}
+h1{font-size:clamp(62px,7.4vw,99px);margin:22px 0 24px}
+h1 em{position:relative;color:var(--green);white-space:nowrap}
+h1 em:after{content:'';display:block;position:absolute;bottom:-.01em;left:0;right:0;height:.085em;border-radius:55%;background:var(--gold);transform:rotate(-2deg);z-index:-1}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:445px;color:#385348;line-height:1.55}
+.cta{display:inline-flex;justify-content:space-between;background:var(--ink);color:white;text-decoration:none;font-weight:650;padding:17px 24px;border-radius:14px;gap:26px;margin:30px 0 12px}
+.cta:hover{background:var(--green)}
+.cta svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2}
+small{display:block;font-size:14px;color:#4d6056}
+.demo{border-radius:42px;background:radial-gradient(circle at 50% 43%,#f9fbee 0 35%,transparent 35.2%),repeating-radial-gradient(circle at 50% 43%,transparent 0 22px,#60967924 22px 23px),#d5e9d7;padding:32px 0 24px;display:grid;justify-items:center;overflow:hidden}
+.phone{width:min(68%,245px);border:7px solid #11241f;border-radius:34px;background:white;box-shadow:0 20px 30px #0d432e33;overflow:hidden}
+.phone img{width:100%;display:block;aspect-ratio:402/874}
+.choices{margin:28px 0 0;padding:4px;background:#fbfcf4;border-radius:50px;gap:2px}
+button{border-radius:50px;border:0;background:transparent;color:inherit;line-height:1.2;font-family:inherit;font-size:14px;font-weight:600;padding:13px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white}
+[hidden]{display:none!important}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:62px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(42px,4.6vw,64px);margin:12px 0 22px}
+#pro{background:var(--ink);color:var(--paper);border-radius:32px;padding:clamp(28px,5vw,70px);gap:6%;align-items:center}
+#pro p{max-width:410px;color:#dce7df}#pro .kicker{color:var(--gold)}
+ul{list-style:none;padding:0;margin:0}
+li{position:relative;padding:15px 0 15px 30px;border-top:1px solid #ffffff30}
+li:first-child{border-top:0}
+li:before{position:absolute;left:0;content:'✓';color:var(--gold)}
+#pro .cta{background:var(--gold);color:var(--ink);margin-bottom:0}
+#pro .cta:hover{background:#ffe09e}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{font-weight:650;cursor:pointer}
+details p{margin-top:10px;color:#3f554a}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:760px){
+header{padding:16px 0}.brand{font-size:21px}.brand img{width:32px;height:32px}
+nav{font-size:14px;gap:16px}.hero,.split{grid-template-columns:1fr;gap:34px;padding:36px 0}
+h1{font-size:clamp(52px,12vw,78px);margin:12px 0 18px}
+.cta{margin-top:22px}.demo{border-radius:28px}button{padding:13px 11px}
+#pro{gap:22px}#support{gap:0}footer nav{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header><div class="brand"><img src="icon.png" alt="">Bowerly</div><nav aria-label="Main"><a href="#pro">Pro</a><a href="#support">Support</a></nav></header>
 <main>
-<article>
-<h1>Bowerly</h1><p>Private, offline bill and subscription tracking for iPhone.</p><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul>
-</article>
-<footer>Bowerly · Private, offline bill tracking</footer>
+<section class="hero">
+<div>
+<p class="kicker">Bill tracker for iPhone</p>
+<h1>Know what’s<br><em>due next.</em></h1>
+<p class="lead">See rent, utilities and subscriptions in one list. Get a reminder before a bill is due or a free trial turns into a charge.</p>
+<a class="cta" href="https://apps.apple.com/app/id6827302207">Download on the App Store <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<small>Free for 10 active items. No bank login or account.</small>
+</div>
+<figure class="demo" aria-label="Explore example screens from Bowerly Pro">
+<div class="phone"><img id="screen" src="bills.png" width="1206" style="height:auto" alt="Bills and subscriptions with monthly totals"></div>
+<figcaption class="choices" hidden>
+<button aria-pressed="true" data-src="bills.png" data-alt="Bills and subscriptions with monthly totals">Bills</button>
+<button aria-pressed="false" data-src="upcoming.png" data-alt="Upcoming payments sorted by due date">Upcoming</button>
+<button aria-pressed="false" data-src="insights.png" data-alt="Spending insights in Bowerly Pro">Pro insights</button>
+</figcaption>
+</figure>
+</section>
+<section id="pro" class="split">
+<div><p class="kicker">Bowerly Pro</p><h2>Pay once.<br>Keep it.</h2><p>Start free with reminders and monthly totals. If you need more room, unlock Pro in the app with one purchase. No recurring fee.</p>
+<a class="cta" href="https://apps.apple.com/app/id6827302207">Get Bowerly for free <span aria-hidden="true">↗</span></a></div>
+<ul><li>Track unlimited bills and subscriptions</li><li>See spending by category and plan the next 12 months</li><li>Create your own categories</li><li>Import and export spreadsheets as CSV files</li><li>Remove banner ads</li></ul>
+</section>
+<section id="support" class="split">
+<div><p class="kicker">Support</p><h2>Need a hand?</h2><p><a href="mailto:tyjcraw@gmail.com?subject=Bowerly%20support">Email Bowerly support</a></p></div>
+<div>
+<details><summary>Does Bowerly move money?</summary><p>No. Enter your bills by hand and mark them paid after you pay them. Bowerly never connects to your bank or cancels a subscription for you.</p></details>
+<details><summary>Can I use it offline?</summary><p>Yes. Your bill list and reminders work on your device. Keep in mind that your bills do not automatically sync across devices.</p></details>
+<details><summary>How do I get reminders?</summary><p>Choose a reminder when you add or edit a bill. Check that notifications for Bowerly are allowed in your iPhone settings.</p></details>
+<details><summary>How do I restore Pro?</summary><p>Use the Apple Account you bought Pro with, then open Settings in Bowerly and tap Restore purchases. This restores the upgrade, not your bill data.</p></details>
+</div>
+</section>
 </main>
+<footer><span>© Bowerly</span><nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav></footer>
+</div>
+<script>
+const choices=document.querySelector('.choices');
+const screenImage=document.getElementById('screen');
+choices.hidden=false;
+choices.addEventListener('click', event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ screenImage.alt=button.dataset.alt;
+ screenImage.src=button.dataset.src;
+ for(const item of choices.children)item.setAttribute('aria-pressed',String(item===button));
+});
+</script>
 </body>
 </html>

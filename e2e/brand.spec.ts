@@ -136,7 +136,9 @@ test.describe('Bowerly brand and facts', () => {
       await page.goto(`/pro?reason=${reason}`);
       await expect(page.getByTestId('pro-screen')).toBeVisible();
       await expectNoOldName(page, `pro reason=${reason}`);
-      await expect(page.getByText('One-time purchase. Not a subscription.', { exact: false })).toBeVisible();
+      await expect(page.getByText('Pay once. No subscription, no renewals.', { exact: false })).toBeVisible();
+      await expect(page.getByTestId('pro-restore')).toBeVisible();
+      await expect(page.getByTestId('pro-not-now')).toBeVisible();
     }
     await page.goto('/categories');
     await expectNoOldName(page, 'categories gate');

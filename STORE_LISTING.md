@@ -89,7 +89,7 @@ Made by one independent developer. Questions and ideas: tyjcraw@gmail.com
 
 **What's New (1.1.0)**
 ```
-This update fixes a batch of bugs found since launch. Your bills, subscriptions and settings carry over unchanged.
+See your Pro price and restore a purchase without scrolling. If the store goes offline, you can retry in the app. Bowerly now tells you when a payment is still awaiting confirmation.
 
 • Prices written with a decimal comma, like 9,99, no longer turn into a much bigger amount when you open a bill to edit it.
 • Reminders keep coming even if Bowerly has been sitting in the background for weeks. Opening the app now schedules the next ones.
@@ -104,6 +104,11 @@ This update fixes a batch of bugs found since launch. Your bills, subscriptions 
 • Pro: CSV import checks every row the same way the editor does, and exported files open safely in spreadsheet apps.
 
 Thanks for using Bowerly. Questions and ideas are always welcome at tyjcraw@gmail.com
+```
+
+**What's New (1.0.1)** (134 characters)
+```
+New: add a one time payment and get a reminder before it's due. You can also pick Every 2 weeks for anything you pay every other week.
 ```
 
 **What's New (1.0.0)** (163 characters)
