@@ -36,14 +36,12 @@ function amountLabel(item: Subscription, locale: string): string {
 function dueTitle(item: Subscription, daysBefore: number, date: Date, locale: string): string {
   const when = whenLabel(daysBefore, date, locale);
   if (item.kind === 'bill') return `${item.name} is due ${when}`;
-  return isOneTime(item.cycle) ? `${item.name} is charged ${when}` : `${item.name} renews ${when}`;
+  return isOneTime(item.cycle) ? `${item.name} is due ${when}` : `${item.name} renews ${when}`;
 }
 
 function dueBody(item: Subscription, daysBefore: number, date: Date, locale: string): string {
   const amount = amountLabel(item, locale);
   const on = daysBefore === 0 ? 'today' : `on ${formatShortDate(date, locale)}`;
-  if (item.kind === 'subscription') return `${amount} will be charged ${on}.`;
-  if (item.autopay) return `${amount} will be paid automatically ${on}.`;
   return `${amount} is due ${on}.`;
 }
 
@@ -79,7 +77,7 @@ export function buildNotificationPlan(
             subscriptionId: sub.id,
             fireAt,
             title: `${sub.name} trial ends ${whenLabel(daysBefore, trialEnd, locale)}`,
-            body: `You'll be charged ${formatMoney(sub.price, sub.currency, locale)}${cycleShortLabel(sub.cycle)} unless you cancel first.`,
+            body: `Your plan after the trial is ${formatMoney(sub.price, sub.currency, locale)}${cycleShortLabel(sub.cycle)}.`,
           });
         }
       }
@@ -110,7 +108,7 @@ export function buildNotificationPlan(
             subscriptionId: sub.id,
             fireAt: lateAt,
             title: `${sub.name} is overdue`,
-            body: `${amountLabel(sub, locale)} was due on ${formatShortDate(date, locale)}. Mark it paid once it's done.`,
+            body: `${amountLabel(sub, locale)} was due on ${formatShortDate(date, locale)}. Check it off when done.`,
           });
         }
       }

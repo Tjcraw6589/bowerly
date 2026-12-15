@@ -18,7 +18,7 @@ import { useLocale } from '@/hooks/useLocale';
 import { useToday } from '@/hooks/useToday';
 import { findCategory } from '@/lib/categories';
 import { formatDate, isOneTime, parseISODate, relativeDayLabel, upcomingBillDates } from '@/lib/dates';
-import { amountText, eventLabel, nextChargeHeading, paymentMethodLabel } from '@/lib/labels';
+import { amountText, eventLabel, nextChargeHeading, trackingLabel } from '@/lib/labels';
 import { cycleLabel, cycleShortLabel, formatMoney, monthlyCost, yearlyCost } from '@/lib/money';
 import { isDatePaid, isManualBill, oneTimePaidOn, overdueCount, overdueDates, paidThroughAfterUndo } from '@/lib/payments';
 import { isOnTrial, nextEvent, paidToDate } from '@/lib/stats';
@@ -121,7 +121,7 @@ export default function SubscriptionDetailScreen() {
           {sub.status === 'cancelled' ? <StatusPill label="Cancelled" tone="danger" /> : null}
           {trial ? <StatusPill label="Free trial" tone="warning" /> : null}
           {overdue.length > 0 && sub.status === 'active' ? <StatusPill label="Overdue" tone="danger" /> : null}
-          <StatusPill label={paymentMethodLabel(sub)} />
+          <StatusPill label={trackingLabel(sub)} />
         </View>
         <View style={[styles.priceRow, { marginTop: spacing.lg }]}>
           <AppText variant="money">{amountText(sub, languageTag)}</AppText>
@@ -131,7 +131,7 @@ export default function SubscriptionDetailScreen() {
         </View>
         {oneTime ? (
           <AppText variant="caption" tone="muted">
-            One time payment, not part of your monthly totals
+            One time item, excluded from monthly totals
           </AppText>
         ) : (
           <AppText variant="caption" tone="muted">
@@ -163,7 +163,7 @@ export default function SubscriptionDetailScreen() {
               </AppText>
               {event.type === 'overdue' && overdueTotal > 1 ? (
                 <AppText variant="caption" tone="danger" testID="overdue-count">
-                  {overdueTotal} due dates unpaid
+                  {overdueTotal} overdue dates
                 </AppText>
               ) : null}
               {event.type === 'trialEnd' ? (
@@ -177,7 +177,7 @@ export default function SubscriptionDetailScreen() {
           {manual && sub.status === 'active' ? (
             <View style={[styles.payRow, { marginTop: spacing.md, gap: spacing.sm }]}>
               <Button
-                label={`Mark ${formatDate(event.date, languageTag, { month: 'short', day: 'numeric' })} paid`}
+                label={`Check off ${formatDate(event.date, languageTag, { month: 'short', day: 'numeric' })}`}
                 onPress={onMarkPaid}
                 icon={<Ionicons name="checkmark-circle" size={16} color={colors.onPrimary} />}
                 style={styles.flex}
@@ -197,7 +197,7 @@ export default function SubscriptionDetailScreen() {
             <Ionicons name="checkmark-circle" size={28} color={colors.success} />
             <View style={[styles.flex, { marginLeft: spacing.md }]}>
               <AppText variant="small" tone="muted">
-                Paid
+                {manual ? 'Checked off' : 'Date passed'}
               </AppText>
               <AppText variant="h3" testID="paid-label">
                 {formatDate(paidOn, languageTag)}
@@ -215,19 +215,19 @@ export default function SubscriptionDetailScreen() {
       <SectionHeader title="Details" />
       <Card padded={false}>
         <Row title="Type" value={sub.kind === 'bill' ? '🧾 Bill' : '🔁 Subscription'} chevron={false} />
-        <Row title="How it's paid" value={paymentMethodLabel(sub)} chevron={false} />
+        <Row title="Tracking" value={trackingLabel(sub)} chevron={false} />
         {manual ? (
           <Row
-            title="Last marked paid"
+            title="Last checked off"
             value={paidThroughDate ? formatDate(paidThroughDate, languageTag) : 'Not yet'}
             chevron={false}
             testID="paid-through-row"
           />
         ) : (
-          <Row title="Paid so far" value={formatMoney(paid, sub.currency, languageTag)} chevron={false} />
+          <Row title="Estimated total to date" value={formatMoney(paid, sub.currency, languageTag)} chevron={false} />
         )}
         <Row
-          title={oneTime ? (sub.kind === 'bill' ? 'Due date' : 'Payment date') : sub.kind === 'bill' ? 'First due date' : trial ? 'First paid bill' : 'First bill'}
+          title={oneTime ? 'Due date' : sub.kind === 'bill' ? 'First due date' : trial ? 'First date after trial' : 'First bill'}
           value={startDate ? formatDate(startDate, languageTag) : sub.firstBillDate}
           chevron={false}
         />
@@ -247,13 +247,13 @@ export default function SubscriptionDetailScreen() {
 
       {sub.status === 'active' && !oneTime ? (
         <>
-          <SectionHeader title={sub.kind === 'bill' ? 'Upcoming due dates' : 'Upcoming charges'} />
+          <SectionHeader title={sub.kind === 'bill' ? 'Upcoming due dates' : 'Upcoming renewals'} />
           <Card padded={false} testID="upcoming-charges">
             {upcoming.map((d, i) => (
               <Row
                 key={d.toISOString()}
                 title={formatDate(d, languageTag, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
-                value={manual && isDatePaid(sub, d) ? 'Paid ✓' : amountText(sub, languageTag)}
+                value={manual && isDatePaid(sub, d) ? 'Done ✓' : amountText(sub, languageTag)}
                 chevron={false}
                 last={i === upcoming.length - 1}
               />
@@ -265,9 +265,9 @@ export default function SubscriptionDetailScreen() {
       <SectionHeader title="Actions" />
       <View style={styles.actions}>
         {sub.status === 'active' ? (
-          <Button label="Pause" variant="secondary" onPress={() => changeStatus('paused')} icon={<Ionicons name="pause" size={16} color={colors.text} />} testID="action-pause" />
+          <Button label="Pause tracking" variant="secondary" onPress={() => changeStatus('paused')} icon={<Ionicons name="pause" size={16} color={colors.text} />} testID="action-pause" />
         ) : (
-          <Button label="Reactivate" variant="secondary" onPress={() => changeStatus('active')} icon={<Ionicons name="play" size={16} color={colors.text} />} testID="action-reactivate" />
+          <Button label="Resume tracking" variant="secondary" onPress={() => changeStatus('active')} icon={<Ionicons name="play" size={16} color={colors.text} />} testID="action-reactivate" />
         )}
         {sub.status !== 'cancelled' ? (
           <Button label="Mark cancelled" variant="secondary" onPress={() => setConfirm('cancel')} icon={<Ionicons name="close-circle-outline" size={16} color={colors.text} />} testID="action-cancel" />

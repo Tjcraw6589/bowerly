@@ -14,7 +14,7 @@ import { StatusPill } from '@/components/StatusPill';
 import { useLocale } from '@/hooks/useLocale';
 import { useToday } from '@/hooks/useToday';
 import { formatDate, formatWeekday, relativeDayLabel, toISODate } from '@/lib/dates';
-import { amountText, eventLabel, paymentMethodLabel } from '@/lib/labels';
+import { amountText, eventLabel, trackingLabel } from '@/lib/labels';
 import { cycleLabel, cycleShortLabel, formatMoney } from '@/lib/money';
 import { isManualBill } from '@/lib/payments';
 import { sumEvents, upcomingEvents } from '@/lib/stats';
@@ -57,7 +57,7 @@ export default function UpcomingScreen() {
     }
     return [...map.entries()].map(([key, data]) => ({ key, date: data[0]?.date ?? today, data }));
   }, [events, today]);
-  /** "Mark paid" goes on the earliest unpaid date of each hand-paid bill, since that is the one it marks. */
+  /** "Check off" goes on the earliest unpaid date of each hand-paid bill, since that is the one it marks. */
   const payable = useMemo(() => {
     const seen = new Set<string>();
     const keys = new Set<string>();
@@ -85,9 +85,9 @@ export default function UpcomingScreen() {
         </AppText>
         <AppText variant="money">{formatMoney(total, currency, languageTag)}</AppText>
         <AppText variant="caption" tone="faint">
-          {paymentCount} {paymentCount === 1 ? 'payment' : 'payments'}
+          {paymentCount} {paymentCount === 1 ? 'due date' : 'due dates'}
           {overdueCount > 0 ? ` · ${overdueCount} overdue` : ''}
-          {otherCurrencies.length > 0 ? ` · plus payments in ${otherCurrencies.join(', ')}` : ''}
+          {otherCurrencies.length > 0 ? ` · plus items in ${otherCurrencies.join(', ')}` : ''}
         </AppText>
       </Card>
     </View>
@@ -109,7 +109,7 @@ export default function UpcomingScreen() {
                   Overdue
                 </AppText>
                 <AppText variant="caption" tone="danger">
-                  {section.data.length} unpaid
+                  {section.data.length} overdue
                 </AppText>
               </View>
             );
@@ -136,7 +136,7 @@ export default function UpcomingScreen() {
                   ? `Free trial ends · then ${formatMoney(item.subscription.price, item.subscription.currency, languageTag)}${cycleShortLabel(item.subscription.cycle)}`
                   : item.type === 'overdue'
                     ? `${eventLabel(item)} · was due ${formatDate(item.date, languageTag, { month: 'short', day: 'numeric' })}`
-                    : `${cycleLabel(item.subscription.cycle)} · ${paymentMethodLabel(item.subscription)}`
+                    : `${cycleLabel(item.subscription.cycle)} · ${trackingLabel(item.subscription)}`
               }
               right={
                 item.type === 'trialEnd' ? (
@@ -149,7 +149,7 @@ export default function UpcomingScreen() {
                     {payable.has(`${item.subscription.id}-${toISODate(item.date)}`) ? (
                       <Pressable
                         accessibilityRole="button"
-                        accessibilityLabel={`Mark ${item.subscription.name} paid`}
+                        accessibilityLabel={`Check off ${item.subscription.name}`}
                         hitSlop={8}
                         onPress={() => {
                           markPaid(item.subscription.id, today);
@@ -159,7 +159,7 @@ export default function UpcomingScreen() {
                         testID={`mark-paid-${item.subscription.id}`}
                       >
                         <AppText variant="small" tone="primary">
-                          Mark paid
+                          Check off
                         </AppText>
                       </Pressable>
                     ) : null}

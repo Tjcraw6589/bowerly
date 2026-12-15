@@ -72,8 +72,8 @@ async function seed(page: Page, value: string): Promise<void> {
 }
 
 async function paidSoFar(page: Page): Promise<string> {
-  const row = page.getByText('Paid so far').locator('..').locator('..');
-  return (await row.innerText()).replace('Paid so far', '').trim();
+  const row = page.getByText('Estimated total to date').locator('..').locator('..');
+  return (await row.innerText()).replace('Estimated total to date', '').trim();
 }
 
 test.describe('Bowerly deep flows', () => {
@@ -107,7 +107,7 @@ test.describe('Bowerly deep flows', () => {
     // Due on the 5th from three months ago, monthly; tracked from four months ago. Three or four due
     // dates have passed, depending on whether this month's 5th (and later the 20th) has gone by.
     const today = new Date().getDate();
-    const unpaid = (n: number) => `${n} due dates unpaid`;
+    const unpaid = (n: number) => `${n} overdue dates`;
     const onFifth = 3 + (today > 5 ? 1 : 0);
     const onTwentieth = 3 + (today > 20 ? 1 : 0);
     const created = new Date();

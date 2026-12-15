@@ -170,7 +170,7 @@ export default function SettingsScreen() {
           <>
             <AppText variant="bodyBold">Go Pro, once</AppText>
             <AppText variant="caption" tone="muted" style={{ marginTop: 2 }}>
-              One payment, yours forever. Removes ads and unlocks unlimited bills and subscriptions, CSV export and import, custom categories and
+              One Pro upgrade, yours forever. Removes ads and unlocks unlimited bills and subscriptions, CSV export and import, custom categories and
               category and timeline insights.
             </AppText>
             <View style={[styles.buttons, { marginTop: spacing.md }]}>

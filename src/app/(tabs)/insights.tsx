@@ -174,7 +174,7 @@ export default function InsightsScreen() {
             </Card>
           ) : (
             <LockedCard
-              body="A month-by-month projection of what will leave your account, so yearly bills and renewals never surprise you."
+              body="See estimated monthly totals for the next year, including annual renewals."
               onPress={() => router.push({ pathname: '/pro', params: { reason: 'insights' } })}
             />
           )}

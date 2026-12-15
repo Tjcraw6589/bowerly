@@ -1,7 +1,7 @@
 import { BUILT_IN_CATEGORIES } from '@/lib/categories';
 import { parseSubscriptionsCSV, subscriptionsToCSV } from '@/lib/csv';
 import { billDatesInRange, billsOnOrBefore, nextBillIndex, toISODate, upcomingBillDates } from '@/lib/dates';
-import { chargeVerb, nextChargeHeading, paymentMethodLabel } from '@/lib/labels';
+import { chargeVerb, nextChargeHeading, trackingLabel } from '@/lib/labels';
 import { cycleLabel, cycleShortLabel, monthlyCost, ONE_TIME, yearlyCost } from '@/lib/money';
 import { buildNotificationPlan } from '@/lib/notificationPlan';
 import {
@@ -112,9 +112,9 @@ describe('one time charges taken automatically', () => {
   test('upcoming until the date, then done', () => {
     const f = fee();
     expect(nextEvent(f, TODAY)).toMatchObject({ type: 'bill', daysUntil: 3 });
-    expect(chargeVerb(f)).toBe('Charges');
-    expect(nextChargeHeading(f)).toBe('Charge');
-    expect(paymentMethodLabel(f)).toBe('Charged automatically');
+    expect(chargeVerb(f)).toBe('Due');
+    expect(nextChargeHeading(f)).toBe('Due date');
+    expect(trackingLabel(f)).toBe('Due date');
     const after = new Date(2026, 9, 26);
     expect(nextEvent(f, after)).toBeNull();
     expect(iso(oneTimePaidOn(f, after))).toBe('2026-10-25');
@@ -153,7 +153,7 @@ describe('one time reminders', () => {
   test('one reminder before the date and nothing after it', () => {
     const plan = buildNotificationPlan([fee()], settings, new Date(2026, 9, 22, 10, 30));
     expect(plan).toHaveLength(1);
-    expect(plan[0]).toMatchObject({ title: 'Signup fee is charged tomorrow', fireAt: new Date(2026, 9, 24, 9, 0, 0, 0) });
+    expect(plan[0]).toMatchObject({ title: 'Signup fee is due tomorrow', fireAt: new Date(2026, 9, 24, 9, 0, 0, 0) });
     expect(buildNotificationPlan([fee()], settings, new Date(2026, 9, 26, 10, 0))).toEqual([]);
   });
 

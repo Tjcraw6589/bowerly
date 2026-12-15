@@ -14,7 +14,7 @@ test.describe('Bowerly smoke', () => {
     await expect(page.getByTestId('onboarding')).toBeVisible();
     await expect(page.getByText('Every bill and subscription, in one place.')).toBeVisible();
     await page.getByTestId('onboarding-next').click();
-    await expect(page.getByText('Which currency do you mostly pay in?')).toBeVisible();
+    await expect(page.getByText('Which currency should Bowerly use?')).toBeVisible();
     await page.getByTestId('currency-chip-EUR').click();
     await page.getByTestId('currency-chip-USD').click();
     await page.getByTestId('onboarding-next').click();
@@ -109,7 +109,7 @@ test.describe('Bowerly smoke', () => {
     await page.goto('/');
     await page.getByTestId('onboarding-skip').click();
     await page.getByTestId('empty-state-action').click();
-    await expect(page.getByTestId('autopay-row')).toBeVisible();
+    await expect(page.getByTestId('track-completion-row')).toBeVisible();
     await page.getByTestId('name-field').fill('Rent');
     await page.getByTestId('price-field').fill('1200');
     await page.getByTestId('editor-save').click();

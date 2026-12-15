@@ -39,7 +39,7 @@ export function TotalsHeader({ totals, split, period, onPeriodChange, locale, tr
   return (
     <Card testID="totals-header">
       <AppText variant="small" tone="muted">
-        Going out
+        Tracked total
       </AppText>
       <View style={styles.amountRow}>
         <AppText variant="money" testID="totals-amount">

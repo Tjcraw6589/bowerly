@@ -95,7 +95,7 @@ export default function OnboardingScreen() {
           <View style={{ marginTop: spacing.xl }}>
             <Feature icon="phone-portrait-outline" text="Works offline. Everything stays on your device." />
             <Feature icon="lock-closed-outline" text="No account, no bank link, no tracking of your data." />
-            <Feature icon="checkmark-done-outline" text="Mark bills paid and see at a glance what is overdue." />
+            <Feature icon="checkmark-done-outline" text="Check off due dates and see what’s overdue." />
             <Feature icon="notifications-outline" text="Reminders before due dates and before free trials end." />
           </View>
         </View>
@@ -103,7 +103,7 @@ export default function OnboardingScreen() {
 
       {step === 1 ? (
         <View style={styles.body}>
-          <AppText variant="title">Which currency do you mostly pay in?</AppText>
+          <AppText variant="title">Which currency should Bowerly use?</AppText>
           <AppText variant="body" tone="muted" style={{ marginTop: spacing.sm }}>
             You can still add bills in any other currency later.
           </AppText>
@@ -136,8 +136,7 @@ export default function OnboardingScreen() {
         <View style={styles.body}>
           <AppText variant="title">Never miss a due date</AppText>
           <AppText variant="body" tone="muted" style={{ marginTop: spacing.sm }}>
-            Bowerly can remind you before each bill is due, nudge you if one you pay by hand slips past its date, and warn you before a free trial turns into a paid plan. Reminders are
-            scheduled on your device; nothing is sent anywhere.
+            Get reminders before due dates and free trial deadlines. If a date on your checklist slips by, Bowerly can remind you the next morning.
           </AppText>
           <AppText variant="small" tone="muted" style={{ marginTop: spacing.xl, marginBottom: spacing.sm }}>
             Remind me at

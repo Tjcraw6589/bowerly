@@ -89,7 +89,7 @@ export default function ProScreen() {
       setMessage({ tone: 'info', text: `${billingStoreName()} is still confirming your purchase. Pro unlocks as soon as it does. If it does not, tap Restore purchases.` });
     } else {
       // A failure can happen after the payment went through, so never promise the user was not charged.
-      setMessage({ tone: 'warning', text: 'Pro could not be confirmed. If you were charged, tap Restore purchases or try again in a minute.' });
+      setMessage({ tone: 'warning', text: 'Pro could not be confirmed. Try Restore purchases to check your store account.' });
     }
   };
 
@@ -166,7 +166,7 @@ export default function ProScreen() {
             testID="pro-buy"
           />
           <AppText variant="caption" tone="muted" align="center" style={{ marginTop: spacing.sm }}>
-            Pay once. No subscription, no renewals. Billed by {billingStoreName()}.
+            One Pro purchase through {billingStoreName()}. No subscription or renewals.
           </AppText>
           <View style={styles.links}>
             <Button

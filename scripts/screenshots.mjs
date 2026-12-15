@@ -76,7 +76,7 @@ const monthly = { every: 1, unit: 'month' };
 const yearly = { every: 1, unit: 'year' };
 
 const seededSubscriptions = [
-  bill('b1', 'Rent', 1450, monthly, 4, 'cat_housing', '#64748B', '🏠', { autopay: false, notes: 'Pay via landlord portal', reminderDaysBefore: 3 }),
+  bill('b1', 'Rent', 1450, monthly, 4, 'cat_housing', '#64748B', '🏠', { autopay: false, notes: 'Lease renewal in March', reminderDaysBefore: 3 }),
   bill('b2', 'Electricity', 96, monthly, -2, 'cat_utilities', '#F59E0B', '💡', { autopay: false, amountVaries: true }),
   bill('b3', 'Car insurance', 132, monthly, 6, 'cat_insurance', '#CA8A04', '🚗'),
   bill('b4', 'Phone plan', 65, monthly, 11, 'cat_phone', '#06B6D4', '📱'),

@@ -110,7 +110,7 @@ test.describe('Bowerly bug sweep', () => {
     await page.getByTestId('price-field').fill('120');
     await page.getByTestId('cycle-custom').click();
     await page.getByTestId('every-field').fill('2');
-    await page.getByTestId('autopay-row-switch').click();
+    await page.getByTestId('track-completion-row-switch').click();
     await page.getByTestId('varies-row-switch').click();
     await check(page, problems, 'editor with a custom cycle');
     await page.getByTestId('editor-save').click();

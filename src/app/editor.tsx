@@ -169,15 +169,7 @@ export default function EditorScreen() {
   const isBill = draft.kind === 'bill';
   const noun = isBill ? 'bill' : 'subscription';
   const oneTime = cycleKey === 'once';
-  const dateTitle = oneTime
-    ? isBill
-      ? 'Due date'
-      : 'Payment date'
-    : isBill
-      ? 'First due date'
-      : draft.trialEndDate !== null
-        ? 'First paid bill'
-        : 'First bill date';
+  const dateTitle = oneTime ? 'Due date' : isBill ? 'First due date' : draft.trialEndDate ? 'First date after trial' : 'First bill date';
 
   const chooseCycle = (key: CycleKey) => {
     if (key === cycleKey) return;
@@ -382,14 +374,12 @@ export default function EditorScreen() {
         {isBill ? (
           <>
             <Row
-              title="Autopay"
-              subtitle={
-                draft.autopay
-                  ? 'Paid automatically. You get a heads-up before each one.'
-                  : 'You pay it yourself. Mark it paid each time so nothing slips.'
-              }
-              toggle={{ value: draft.autopay, onValueChange: (autopay) => patch({ autopay }) }}
-              testID="autopay-row"
+              title="Track completion"
+              subtitle={draft.autopay
+                ? 'Dates only. Each due date leaves Upcoming when it passes.'
+                : 'Check off each due date. Missed dates stay on your overdue list.'}
+              toggle={{ value: !draft.autopay, onValueChange: (enabled) => patch({ autopay: !enabled }) }}
+              testID="track-completion-row"
             />
             {!oneTime ? (
               <Row
@@ -404,7 +394,7 @@ export default function EditorScreen() {
         {!isBill && !oneTime ? (
         <Row
           title="Free trial"
-          subtitle={trialDate ? `Ends ${formatDate(trialDate, languageTag)}` : 'Remind me before a trial turns into a paid plan'}
+          subtitle={trialDate ? `Ends ${formatDate(trialDate, languageTag)}` : 'Remind me before the trial ends'}
           toggle={{ value: draft.trialEndDate !== null, onValueChange: setTrial }}
           testID="trial-row"
         />
@@ -447,7 +437,7 @@ export default function EditorScreen() {
       <View style={{ marginTop: spacing.lg }}>
         <TextField
           label="Notes"
-          placeholder={isBill ? 'Account number, how you pay, payee…' : 'Account email, plan tier, who shares it…'}
+          placeholder={isBill ? 'Provider, reference, reminder notes…' : 'Account email, plan tier, who shares it…'}
           value={draft.notes}
           onChangeText={(notes) => patch({ notes })}
           multiline

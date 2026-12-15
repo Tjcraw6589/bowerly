@@ -22,7 +22,7 @@ describe('buildNotificationPlan', () => {
     const first = plan[0]!;
     expect(first.fireAt).toEqual(new Date(2026, 9, 24, 9, 0, 0, 0));
     expect(first.title).toBe('Netflix renews tomorrow');
-    expect(first.body).toBe('$15.49 will be charged on Oct 25.');
+    expect(first.body).toBe('$15.49 is due on Oct 25.');
     expect(first.key).toBe(`${sub.id}|bill|2026-10-25`);
     expect(plan[1]!.fireAt).toEqual(new Date(2026, 10, 24, 9, 0, 0, 0));
   });
@@ -40,7 +40,7 @@ describe('buildNotificationPlan', () => {
     const plan = buildNotificationPlan([sub], settings, early);
     expect(plan[0]!.fireAt).toEqual(new Date(2026, 9, 22, 9, 0, 0, 0));
     expect(plan[0]!.title).toBe('Gym renews today');
-    expect(plan[0]!.body).toBe('$10.00 will be charged today.');
+    expect(plan[0]!.body).toBe('$10.00 is due today.');
   });
 
   test('adds a trial-ending reminder before the first paid bill', () => {
@@ -49,7 +49,7 @@ describe('buildNotificationPlan', () => {
     expect(plan[0]!.key).toBe(`${sub.id}|trial|2026-10-30`);
     expect(plan[0]!.fireAt).toEqual(new Date(2026, 9, 27, 9, 0, 0, 0));
     expect(plan[0]!.title).toBe('Audible trial ends on Oct 30');
-    expect(plan[0]!.body).toBe("You'll be charged $14.95/mo unless you cancel first.");
+    expect(plan[0]!.body).toBe("Your plan after the trial is $14.95/mo.");
     expect(plan[1]!.key).toBe(`${sub.id}|bill|2026-10-31`);
   });
 
@@ -87,7 +87,7 @@ describe('bill reminders', () => {
     expect(buildNotificationPlan([paid], settings, now).some((p) => p.key.endsWith('2026-10-25'))).toBe(false);
     const power = makeSub({ name: 'Power', kind: 'bill', autopay: true, amountVaries: true, price: 80, firstBillDate: '2026-01-25' });
     const plan = buildNotificationPlan([power], settings, now);
-    expect(plan[0]).toMatchObject({ title: 'Power is due tomorrow', body: 'About $80.00 will be paid automatically on Oct 25.' });
+    expect(plan[0]).toMatchObject({ title: 'Power is due tomorrow', body: 'About $80.00 is due on Oct 25.' });
     expect(plan.some((p) => p.key.includes('|late|'))).toBe(false);
   });
   test('a bill due yesterday still gets its overdue nudge when the plan is rebuilt early this morning', () => {

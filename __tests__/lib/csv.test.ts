@@ -67,7 +67,7 @@ describe('export and import round trip', () => {
     ];
     const csv = subscriptionsToCSV(subs, BUILT_IN_CATEGORIES);
     expect(csv.split('\r\n')[0]).toBe(
-      'name,type,price,amount_varies,autopay,paid_through,currency,cycle_every,cycle_unit,first_bill_date,category,color,emoji,notes,reminder_days_before,status,trial_end_date',
+      'name,type,price,amount_varies,dates_only,completed_through,currency,cycle_every,cycle_unit,first_bill_date,category,color,emoji,notes,reminder_days_before,status,trial_end_date',
     );
     const result = parseSubscriptionsCSV(csv, BUILT_IN_CATEGORIES, defaults);
     expect(result.errors).toEqual([]);
@@ -156,4 +156,19 @@ describe('bills in CSV', () => {
     expect(bad.drafts).toEqual([]);
     expect(bad.errors.map((e) => e.row)).toEqual([2, 3]);
   });
+});
+
+test('new tracking headers and legacy spreadsheets preserve both tracking modes', () => {
+  const bills = [
+    makeSub({ name: 'Rent', kind: 'bill', autopay: false, paidThrough: '2026-10-01' }),
+    makeSub({ name: 'Phone', kind: 'bill', autopay: true }),
+  ];
+  const text = subscriptionsToCSV(bills, BUILT_IN_CATEGORIES);
+  expect(text).toContain('dates_only,completed_through');
+  expect(text).not.toMatch(/autopay|paid_through/i);
+  const legacy = text.replace('dates_only,completed_through', 'autopay,paid_through');
+  const read = (input: string) => parseSubscriptionsCSV(input, BUILT_IN_CATEGORIES, defaults);
+  expect(read(legacy).drafts).toEqual(read(text).drafts);
+  expect(read(legacy).drafts[0]).toMatchObject({ autopay: false, paidThrough: '2026-10-01' });
+  expect(read(legacy).drafts[1]).toMatchObject({ autopay: true });
 });

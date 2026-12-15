@@ -34,87 +34,44 @@ Bowerly: Bill Tracker
 Subscription manager, offline
 ```
 
-**Promotional text** (170 max, 168 used)
-```
-Rent, utilities, insurance, loans and every subscription in one place. Mark bills paid, see what's overdue and get a reminder before each due date. No bank link needed.
-```
+**Promotional text**
 
-**Keywords** (100 max, 100 used; from 1.1; comma-separated, no spaces, no words already in the name or subtitle)
-```
-reminder,due,organizer,payment,recurring,rent,utility,renewal,cancel,expense,planner,calendar,budget
-```
+Track rent, utilities and subscriptions in one place. Check off due dates, see what is overdue and get reminders before free trials end. No account needed.
 
-Previous (1.0): name `Bowerly`, subtitle `Bills & subscriptions, offline`, keywords
-`tracker,reminder,due,rent,utility,budget,payment,organizer,recurring,expense,money,overdue,renewal`.
+**Keywords**
 
-**Description** (4000 max)
-```
-Bowerly keeps every bill and subscription in one place: rent or mortgage, electricity, water, phone, internet, insurance, loans, credit cards, and all the streaming and app subscriptions in between. See what goes out each month, mark bills paid as you pay them, and get a reminder before anything is due. It all works on your phone: no account, no bank connection, no cloud.
+reminder,due,organizer,checklist,recurring,rent,utility,renewal,expense,planner,calendar,budget
 
-WHY PEOPLE CHOOSE BOWERLY
-• Every recurring payment, not just subscriptions. Bills and subscriptions sit side by side, with separate totals for each.
-• Never miss a due date. Bills you pay by hand can be marked paid; anything past its date shows up as overdue, with a nudge the morning after.
-• It never asks for your bank login. You type in what you pay and Bowerly does the maths.
-• Pro is a one-time purchase. A bill tracker should not be another monthly bill.
-• Works offline, anywhere. Your data stays on your device unless you export it.
+**Description**
 
-WHAT YOU GET
-• Monthly and yearly totals, split into bills and subscriptions, even when things are paid weekly, quarterly, yearly or on a custom schedule.
-• Autopay or pay-by-hand for each bill, and a "~" typical amount for bills that change, like power or water.
-• Mark paid with one tap from the bill or straight from the Upcoming list, with undo.
-• Reminders on the day, or 1, 3 or 7 days before, at the time you choose. Free-trial reminders before a trial turns into a charge.
-• Upcoming view: overdue bills first, then everything due in the next 7, 30 or 90 days with a total.
-• Insights: bills vs subscriptions, overdue, trial and paused counts, and your biggest costs.
-• Quick add with presets for common bills (rent, utilities, insurance, loans, phone) and popular services, or anything custom with its own emoji and colour.
-• Filter by bills or subscriptions and by category: Housing, Utilities, Phone & Internet, Insurance, Loans & Credit, Transport, Taxes & Fees, Streaming and more.
-• Pause, resume, cancel or delete.
-• Light and dark mode.
-• Any currency. Payments in other currencies are shown separately; Bowerly never guesses exchange rates.
+Bowerly keeps your bills and subscriptions in one list. See upcoming dates and estimated costs, even when you are offline. No bank login. No account.
 
-BOWERLY PRO (ONE-TIME PURCHASE)
-• No ads.
-• Unlimited bills and subscriptions (free tracks up to 10 active).
-• Spend by category and a 12-month projection of what will leave your account.
-• Custom categories.
-• CSV export and import.
-• Restore on any device signed in to the same App Store account.
+YOUR DUE DATES
+• Add rent, utilities, insurance and subscriptions with a name, amount and date.
+• Track a single date or a schedule that repeats every week, two weeks, month, quarter, year or a custom interval.
+• Check off each due date and undo mistakes. Overdue dates stay visible until you check them off. Choose Dates only if you just need the schedule.
+• See the next 7, 30 or 90 days, with overdue items first.
+
+REMINDERS AND TOTALS
+• Set reminders for the due date or 1, 3 or 7 days before. Get an alert before a free trial ends.
+• See estimated monthly and yearly totals, with bills and subscriptions shown separately.
+• Enter a typical amount for costs that vary. Bowerly keeps different currencies separate.
+
+FREE AND PRO
+Track up to 10 active items for free. Bowerly Pro is a single purchase with no recurring fee. Pro removes ads and includes unlimited items, spending by category, a 12 month outlook, custom categories and CSV import and export. Restore Pro with the same App Store account.
 
 PRIVACY
-Bowerly has no servers and no accounts. Your bills and subscriptions never leave your phone. The free version shows a small banner advert through Google AdMob; buying Pro removes it completely. Full policy inside the app and at the privacy policy link.
+Bowerly is a tracker. It records only what you enter and never connects to your bank or changes your services. Your list stays on your device unless you export it. The free version shows banner ads.
 
-Bowerly is a tracker: it does not pay bills or move money. "Paid" and "overdue" reflect what you mark in the app.
-
-Made by one independent developer. Questions and ideas: tyjcraw@gmail.com
-```
+Support is available at tyjcraw@gmail.com.
 
 **What's New (1.1.0)**
-```
-See your Pro price and restore a purchase without scrolling. If the store goes offline, you can retry in the app. Bowerly now tells you when a payment is still awaiting confirmation.
 
-• Prices written with a decimal comma, like 9,99, no longer turn into a much bigger amount when you open a bill to edit it.
-• Reminders keep coming even if Bowerly has been sitting in the background for weeks. Opening the app now schedules the next ones.
-• The overdue nudge the morning after a due date is no longer lost when you open the app early in the day.
-• Undo after Mark paid works again when you have changed the bill's due date.
-• Changing the due day of a bill you pay by hand, or how often it repeats, keeps the bills you already paid marked as paid, and never marks future bills paid.
-• Overdue bills start with the oldest unpaid date, and a bill shows the true number of unpaid dates instead of stopping at 24.
-• Turning a paused or cancelled bill back on no longer fills the list with overdue dates from the time it was off.
-• "Paid so far" stops counting while a bill or subscription is paused or cancelled, and leaves out the charges you skipped.
-• Insights shows your totals with the right currency symbol. Amounts in other currencies are listed underneath and are never converted.
-• Filters and search that are hidden on a short list no longer keep bills out of view.
-• Pro: CSV import checks every row the same way the editor does, and exported files open safely in spreadsheet apps.
-
-Thanks for using Bowerly. Questions and ideas are always welcome at tyjcraw@gmail.com
-```
-
-**What's New (1.0.1)** (134 characters)
-```
-New: add a one time payment and get a reminder before it's due. You can also pick Every 2 weeks for anything you pay every other week.
-```
-
-**What's New (1.0.0)** (163 characters)
-```
-First release. Track bills and subscriptions, mark bills paid, see what's overdue, and get reminders before due dates and trial ends. Private, offline, no account.
-```
+• Choose a checklist or a simple schedule for each bill. Check off due dates and undo changes in your list.
+• See deadlines and estimated totals more clearly. Reminders and spreadsheets use the same tracking terms.
+• Updated schedules keep your previous checkmarks. Reminders now refresh when you return to the app.
+• Older Bowerly spreadsheets still import.
+• Pro is easier to restore if the store is unavailable.
 
 **App Privacy (nutrition labels)**
 
@@ -149,9 +106,9 @@ Not collected: contact info, financial info (the app never sees card or bank dat
 Bowerly: Bills & Subscriptions
 ```
 
-**Short description** (80 max, 79 used)
+**Short description** (80 max)
 ```
-Track bills & subscriptions offline. Mark bills paid. No account. One-time Pro.
+Track bills and subscriptions offline. Check off dates and set reminders.
 ```
 
 **Full description**: use the App Store description above, replacing "App Store account" with "Google account".
@@ -189,9 +146,9 @@ Generated by `npm run screenshots` from the web build at exact store sizes into 
 | # | File | Screen | Suggested caption |
 |---|------|--------|-------------------|
 | 1 | 01-bills | Bills tab: total, bills vs subscriptions, an overdue bill | "Every bill and subscription, one place" |
-| 2 | 02-upcoming | Upcoming: overdue first, Mark paid buttons | "Mark bills paid, catch what's overdue" |
+| 2 | 02-upcoming | Upcoming: overdue first, Check off buttons | "See which dates are overdue" |
 | 3 | 03-insights | Insights: bills vs subscriptions, biggest costs, categories | "See where the money goes" |
-| 4 | 04-detail | Rent detail with Mark paid | "Pay by hand or autopay, tracked either way" |
+| 4 | 04-detail | Rent details with a checklist | "Check off dates as you go" |
 | 5 | 05-editor | Editing a bill whose amount changes | "Add rent, power or a phone plan in seconds" |
 | 6 | 06-dark-bills | Dark mode | "Light or dark, your choice" |
 | 7 | 07-pro | Pro screen | "Pro is a one-time purchase, not a subscription" |
@@ -205,36 +162,6 @@ Generated by `npm run screenshots` from the web build at exact store sizes into 
 | Google Play phone | `android-phone` | 1080 x 1920 |
 | Google Play 10" tablet | `android-tablet-10` | 1600 x 2560 |
 
-## ASO notes
+## Search terms
 
-- From 1.1 the name carries "bill" and "tracker" (the name is the field Apple weighs most), the subtitle carries "subscription", "manager" and "offline", and the keyword field avoids repeating any of them (Apple already indexes the name and subtitle, and combines words across all three fields).
-- "Bills", "mark paid", "overdue", "offline" and "one-time" are the differentiators; they appear in the subtitle, promotional text and the first lines of the description, which is what users see before "more".
-- Reply to every review in the first weeks; recent ratings carry a lot of weight.
-
-
-## Why the 1.1 name and keywords changed (planned 11 Nov 2026, Tyler said yes)
-
-Why: the name field is the strongest search field and "Bowerly" alone uses 7 of its 30 characters. Two days after
-launch the app did not rank for "bills" or "bills subscriptions" (ASO Scout report, 11 Nov 2026). Apple combines
-words across the name, subtitle and keyword field, so no word is repeated. These are picked from how Apple indexes
-the fields, not from search volume data, so check rankings two to three weeks after the update and adjust.
-These fields can only change with a new app version. Nothing is submitted without Tyler's say so.
-
-**Name** (30 max, 21 used)
-```
-Bowerly: Bill Tracker
-```
-
-**Subtitle** (30 max, 29 used)
-```
-Subscription manager, offline
-```
-
-**Keywords** (100 max, 100 used)
-```
-reminder,due,organizer,payment,recurring,rent,utility,renewal,cancel,expense,planner,calendar,budget
-```
-
-Phrases this covers: bill tracker, bill reminder, bill organizer, bill planner, bill calendar, subscription
-tracker, subscription manager, subscription reminder, cancel subscription, recurring payment, rent tracker,
-expense tracker, budget planner, due date reminder.
+Compare search impressions and first downloads by country for two full weeks before and after release.

@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F6F5F0",
     "primaryColor": "#1F7A5C",
-    "description": "Track every bill and subscription, mark bills paid and never miss a due date. Private, offline, no account. Pro is a one-time purchase.",
+    "description": "Track bills and subscriptions, check off due dates and get reminders. Works offline without an account. Optional Pro upgrade.",
     "ios": {
       "bundleIdentifier": "com.tyjcraw.subtally",
       "supportsTablet": true,

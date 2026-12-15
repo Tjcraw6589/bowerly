@@ -136,7 +136,7 @@ test.describe('Bowerly brand and facts', () => {
       await page.goto(`/pro?reason=${reason}`);
       await expect(page.getByTestId('pro-screen')).toBeVisible();
       await expectNoOldName(page, `pro reason=${reason}`);
-      await expect(page.getByText('Pay once. No subscription, no renewals.', { exact: false })).toBeVisible();
+      await expect(page.getByText('No subscription or renewals.', { exact: false })).toBeVisible();
       await expect(page.getByTestId('pro-restore')).toBeVisible();
       await expect(page.getByTestId('pro-not-now')).toBeVisible();
     }
@@ -149,7 +149,7 @@ test.describe('Bowerly brand and facts', () => {
     await page.addInitScript((value) => window.localStorage.setItem('subtally-store', value), seededState(false));
     for (const doc of ['privacy', 'terms']) {
       await page.goto(`/legal/${doc}`);
-      await expect(page.getByText('Last updated 26 October 2026')).toBeVisible();
+      await expect(page.getByText('Last updated 15 December 2026')).toBeVisible();
       await expect(page.getByText('tyjcraw@gmail.com', { exact: false }).first()).toBeVisible();
     }
   });

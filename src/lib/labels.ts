@@ -13,10 +13,9 @@ export function amountText(item: Subscription, locale: string, amount = item.pri
   return item.amountVaries ? `~${money}` : money;
 }
 
-/** How a charge happens: "Renews" (subscription), "Charges" (one time), "Autopays" (autopaid bill) or "Due" (paid by hand). */
+/** The next date on the tracked schedule. */
 export function chargeVerb(item: Subscription): string {
-  if (item.kind === 'subscription') return isOneTime(item.cycle) ? 'Charges' : 'Renews';
-  return item.autopay ? 'Autopays' : 'Due';
+  return item.kind === 'subscription' && !isOneTime(item.cycle) ? 'Renews' : 'Due';
 }
 
 /** "Overdue 3 days", "Trial ends tomorrow", "Due in 4 days", "Renews today". */
@@ -29,15 +28,13 @@ export function eventLabel(event: UpcomingEvent): string {
   return `${verb} ${relativeDayLabel(event.daysUntil).toLowerCase()}`;
 }
 
-/** "Next due", "Next renewal" or "Next autopay" for detail screens; a one time payment has no "next". */
 export function nextChargeHeading(item: Subscription): string {
-  if (isOneTime(item.cycle)) return item.kind === 'subscription' ? 'Charge' : item.autopay ? 'Autopay' : 'Due';
-  if (item.kind === 'subscription') return 'Next renewal';
-  return item.autopay ? 'Next autopay' : 'Next due';
+  if (isOneTime(item.cycle)) return 'Due date';
+  return item.kind === 'subscription' ? 'Next renewal' : 'Next due';
 }
 
-/** "How it's paid": shown on bills. */
-export function paymentMethodLabel(item: Subscription): string {
-  if (item.kind === 'subscription') return isOneTime(item.cycle) ? 'Charged automatically' : 'Renews automatically';
-  return item.autopay ? 'Autopay' : 'Paid by hand';
+/** Existing records use the original schedule flag. It only controls checkoffs. */
+export function trackingLabel(item: Subscription): string {
+  if (item.kind === 'subscription') return isOneTime(item.cycle) ? 'Due date' : 'Renewal dates';
+  return item.autopay ? 'Dates only' : 'Checklist';
 }

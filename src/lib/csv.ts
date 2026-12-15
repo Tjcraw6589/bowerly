@@ -9,8 +9,8 @@ export const CSV_HEADERS = [
   'type',
   'price',
   'amount_varies',
-  'autopay',
-  'paid_through',
+  'dates_only',
+  'completed_through',
   'currency',
   'cycle_every',
   'cycle_unit',
@@ -261,15 +261,15 @@ export function parseSubscriptionsCSV(
       errors.push({ row: rowNumber, message: `Invalid type for "${name}" (use subscription or bill).` });
       continue;
     }
-    const autopay = booleanFromText(cell(row, 'autopay'), true);
+    const autopay = booleanFromText(cell(row, col('dates_only') >= 0 ? 'dates_only' : 'autopay'), true);
     const amountVaries = booleanFromText(cell(row, 'amount_varies'), false);
     if (autopay === null || amountVaries === null) {
-      errors.push({ row: rowNumber, message: `Use yes or no for autopay and amount_varies on "${name}".` });
+      errors.push({ row: rowNumber, message: `Use yes or no for dates_only and amount_varies on "${name}".` });
       continue;
     }
-    const paidThroughText = cell(row, 'paid_through');
+    const paidThroughText = cell(row, col('completed_through') >= 0 ? 'completed_through' : 'paid_through');
     if (paidThroughText && !isValidISODate(paidThroughText)) {
-      errors.push({ row: rowNumber, message: `Invalid paid-through date for "${name}" (use yyyy-mm-dd).` });
+      errors.push({ row: rowNumber, message: `Invalid completion date for "${name}" (use yyyy-mm-dd).` });
       continue;
     }
 

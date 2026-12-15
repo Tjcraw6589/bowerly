@@ -36,7 +36,7 @@ export function validateDraft(d: SubscriptionDraft): DraftErrors {
       const trialEnd = parseISODate(d.trialEndDate);
       const first = parseISODate(d.firstBillDate);
       if (trialEnd && first && first.getTime() <= trialEnd.getTime()) {
-        errors.firstBillDate = 'The first paid bill must come after the trial ends.';
+        errors.firstBillDate = 'The first renewal date must come after the trial ends.';
       }
     }
   }

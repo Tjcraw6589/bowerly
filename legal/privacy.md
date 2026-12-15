@@ -1,15 +1,15 @@
 # Bowerly Privacy Policy
 
-Last updated: 26 October 2026
+Last updated: 15 December 2026
 
 Bowerly is a bill and subscription tracker built to keep your information on your own device. This policy explains what the app does and does not do with data.
 
 ## The short version
 
-- Everything you enter into Bowerly (bill and subscription names, amounts, due dates, paid status, notes, categories, settings) is stored only on your device.
+- Everything you enter into Bowerly (bill and subscription names, amounts, due dates, checklist status, notes, categories, settings) is stored only on your device.
 - Bowerly has no accounts, no sign-in, no cloud sync and no servers of its own. We cannot see your data.
 - The free version shows a small banner advert served by Google AdMob. Advertising is the only part of the app that involves a third party receiving device information, and it is removed entirely by the one-time Pro purchase.
-- Pro purchases are processed by Apple or Google and verified through RevenueCat. No payment card details ever reach Bowerly.
+- Pro purchases are processed by Apple or Google and verified through RevenueCat. Bowerly never receives your card details.
 
 ## Data you enter
 
@@ -31,7 +31,7 @@ Purchasing Bowerly Pro removes the Mobile Ads SDK from use; no advert requests a
 
 ## Purchases
 
-Bowerly Pro is a one-time in-app purchase billed by the Apple App Store or Google Play. To unlock Pro and to restore it on another device, the app uses RevenueCat, which receives the store's purchase receipt and an anonymous, randomly generated app user identifier. RevenueCat does not receive your name, email address or any bill or subscription data you entered. RevenueCat's privacy policy is at https://www.revenuecat.com/privacy.
+Bowerly Pro is a single purchase through the Apple App Store or Google Play. To unlock Pro and to restore it on another device, the app uses RevenueCat, which receives the store's purchase receipt and an anonymous, randomly generated app user identifier. RevenueCat does not receive your name, email address or any bill or subscription data you entered. RevenueCat's privacy policy is at https://www.revenuecat.com/privacy.
 
 ## Analytics and crash reporting
 

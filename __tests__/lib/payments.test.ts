@@ -146,7 +146,7 @@ describe('bills in stats and lists', () => {
   test('labels: due vs renews vs autopays, and ~ for varying amounts', () => {
     const today = TODAY;
     const autopay = rent({ autopay: true, firstBillDate: '2026-01-25' });
-    expect(eventLabel(nextEvent(autopay, today)!)).toBe('Autopays in 3 days');
+    expect(eventLabel(nextEvent(autopay, today)!)).toBe('Due in 3 days');
     const manual = rent({ firstBillDate: '2026-01-23', createdAt: local('2026-10-20T00:00') });
     expect(eventLabel(nextEvent(manual, today)!)).toBe('Due tomorrow');
     expect(eventLabel(nextEvent(makeSub({ firstBillDate: '2026-01-22' }), today)!)).toBe('Renews today');

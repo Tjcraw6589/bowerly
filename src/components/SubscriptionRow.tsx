@@ -37,7 +37,7 @@ export function SubscriptionRow({ subscription: s, category, today, locale, onPr
         : event
           ? `${eventLabel(event)} · ${formatShortDate(event.date, locale)}`
           : paidOn
-            ? `Paid · ${formatShortDate(paidOn, locale)}`
+            ? `${s.kind === 'bill' && !s.autopay ? 'Done' : 'Past date'} · ${formatShortDate(paidOn, locale)}`
             : '';
   const soon = event !== null && s.status === 'active' && !overdue && event.daysUntil <= 3;
   const amount = amountText(s, locale);
@@ -72,7 +72,7 @@ export function SubscriptionRow({ subscription: s, category, today, locale, onPr
         </View>
         <AppText variant="caption" tone="muted" numberOfLines={1}>
           {category.emoji} {category.name}
-          {s.kind === 'bill' ? (s.autopay ? ' · Autopay' : ' · Pay by hand') : ''}
+          {s.kind === 'bill' ? (s.autopay ? ' · Dates only' : ' · Checklist') : ''}
         </AppText>
         {nextLabel ? (
           <View style={styles.nextRow}>

@@ -55,7 +55,7 @@ describe('Bowerly end-to-end (router)', () => {
     await renderRouter('./src/app', { initialUrl: '/editor' });
     await screen.findByTestId('editor-screen');
     // New items start as hand-paid bills.
-    expect(screen.getByTestId('autopay-row')).toBeTruthy();
+    expect(screen.getByTestId('track-completion-row')).toBeTruthy();
     expect(screen.queryByTestId('trial-row')).toBeNull();
     await act(async () => {
       fireEvent.changeText(screen.getByTestId('name-field'), 'Rent');
@@ -86,7 +86,7 @@ describe('Bowerly end-to-end (router)', () => {
     await screen.findByTestId('editor-screen');
     await press('kind-subscription');
     expect(screen.getByTestId('trial-row')).toBeTruthy();
-    expect(screen.queryByTestId('autopay-row')).toBeNull();
+    expect(screen.queryByTestId('track-completion-row')).toBeNull();
     await act(async () => {
       fireEvent.changeText(screen.getByTestId('name-field'), 'Spotify');
     });
