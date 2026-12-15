@@ -113,7 +113,9 @@ describe('Bowerly end-to-end (router)', () => {
     await screen.findByTestId('pro-screen');
     expect(screen.getByTestId('store-unavailable')).toBeTruthy();
     expect(screen.getByTestId('pro-buy').props.accessibilityState.disabled).toBe(true);
-    expect(screen.getByText('You have outgrown the free plan')).toBeTruthy();
+    expect(screen.getByText('Keep every bill in one place')).toBeTruthy();
+    expect(screen.getByText(/Free Bowerly tracks up to 10 active bills/)).toBeTruthy();
+    expect(screen.getByTestId('pro-not-now')).toBeTruthy();
   });
 
   test('the subscriptions tab, insights and settings render with seeded data', async () => {
