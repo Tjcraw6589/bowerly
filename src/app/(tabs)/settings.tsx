@@ -83,7 +83,7 @@ export default function SettingsScreen() {
       updateSettings({ notificationsEnabled: true });
       setFeedback({ tone: 'success', message: 'Reminders are on. You can change the time below.' });
     } else {
-      setFeedback({ tone: 'warning', message: 'Notifications are turned off for Bowerly in your system settings.' });
+      setFeedback({ tone: 'warning', message: 'Notifications are turned off for Billfold Finch in your system settings.' });
       if (Platform.OS !== 'web') Linking.openSettings().catch(() => undefined);
     }
   };
@@ -153,7 +153,7 @@ export default function SettingsScreen() {
         </View>
       ) : null}
 
-      <SectionHeader title="Bowerly Pro" first={!feedback} />
+      <SectionHeader title="Billfold Finch Pro" first={!feedback} />
       <Card testID="pro-card">
         {isPro ? (
           <View style={styles.proRow}>
@@ -236,7 +236,7 @@ export default function SettingsScreen() {
 
       <SectionHeader title="About" />
       <Card padded={false}>
-        {rateUrl ? <Row title="Rate Bowerly" subtitle="A review helps more than you'd think" onPress={() => void Linking.openURL(rateUrl)} /> : null}
+        {rateUrl ? <Row title="Rate Billfold Finch" subtitle="A review helps more than you'd think" onPress={() => void Linking.openURL(rateUrl)} /> : null}
         <Row title="Privacy policy" onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'privacy' } })} testID="settings-privacy" />
         {adPrivacyRequired && !isPro ? (
           <Row
@@ -254,7 +254,7 @@ export default function SettingsScreen() {
         <Row
           title="Contact support"
           subtitle={SUPPORT_EMAIL}
-          onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Bowerly%20${APP_VERSION}`)}
+          onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Billfold%20Finch%20${APP_VERSION}`)}
         />
         <Row title="Version" value={APP_VERSION} chevron={false} last />
       </Card>

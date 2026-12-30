@@ -10,7 +10,7 @@ export default function NotFoundScreen() {
       <EmptyState
         emoji="🧭"
         title="That page doesn't exist"
-        body="The link you followed points somewhere Bowerly doesn't know about."
+        body="The link you followed points somewhere Billfold Finch doesn't know about."
         actionLabel="Back to bills"
         onAction={() => router.replace('/')}
       />

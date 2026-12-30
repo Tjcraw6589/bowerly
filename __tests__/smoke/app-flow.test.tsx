@@ -13,7 +13,7 @@ async function press(testID: string): Promise<void> {
   });
 }
 
-describe('Bowerly end-to-end (router)', () => {
+describe('Billfold Finch end-to-end (router)', () => {
   beforeEach(() => resetStore({ onboardingComplete: false }));
 
   test('onboarding → empty list → add a subscription → it appears with totals', async () => {
@@ -114,7 +114,7 @@ describe('Bowerly end-to-end (router)', () => {
     expect(screen.getByTestId('store-unavailable')).toBeTruthy();
     expect(screen.getByTestId('pro-buy').props.accessibilityState.disabled).toBe(true);
     expect(screen.getByText('Keep every bill in one place')).toBeTruthy();
-    expect(screen.getByText(/Free Bowerly tracks up to 10 active bills/)).toBeTruthy();
+    expect(screen.getByText(/Free Billfold Finch tracks up to 10 active bills/)).toBeTruthy();
     expect(screen.getByTestId('pro-not-now')).toBeTruthy();
   });
 

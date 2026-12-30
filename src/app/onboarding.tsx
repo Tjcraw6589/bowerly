@@ -90,7 +90,7 @@ export default function OnboardingScreen() {
             Every bill and subscription, in one place.
           </AppText>
           <AppText variant="body" tone="muted" style={{ marginTop: spacing.sm }}>
-            Rent, utilities, insurance, loans, your phone plan and every subscription. See what goes out each month and get a nudge before anything is due.
+            Start with rent or a phone bill. Add the amount and the date. We’ll remind you when it’s coming up.
           </AppText>
           <View style={{ marginTop: spacing.xl }}>
             <Feature icon="phone-portrait-outline" text="Works offline. Everything stays on your device." />
@@ -103,7 +103,7 @@ export default function OnboardingScreen() {
 
       {step === 1 ? (
         <View style={styles.body}>
-          <AppText variant="title">Which currency should Bowerly use?</AppText>
+          <AppText variant="title">Which currency do you use?</AppText>
           <AppText variant="body" tone="muted" style={{ marginTop: spacing.sm }}>
             You can still add bills in any other currency later.
           </AppText>
@@ -134,9 +134,9 @@ export default function OnboardingScreen() {
 
       {step === 2 ? (
         <View style={styles.body}>
-          <AppText variant="title">Never miss a due date</AppText>
+          <AppText variant="title">When should we remind you?</AppText>
           <AppText variant="body" tone="muted" style={{ marginTop: spacing.sm }}>
-            Get reminders before due dates and free trial deadlines. If a date on your checklist slips by, Bowerly can remind you the next morning.
+            Get reminders before due dates and free trial deadlines. If a date on your checklist slips by, Billfold Finch can remind you the next morning.
           </AppText>
           <AppText variant="small" tone="muted" style={{ marginTop: spacing.xl, marginBottom: spacing.sm }}>
             Remind me at
@@ -159,7 +159,7 @@ export default function OnboardingScreen() {
           ) : null}
           {permissionDenied ? (
             <AppText variant="caption" tone="warning" style={{ marginTop: spacing.md }}>
-              Notifications are off for Bowerly. You can turn them on any time from Settings.
+              Notifications are off for Billfold Finch. You can turn them on any time from Settings.
             </AppText>
           ) : null}
         </View>

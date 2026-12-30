@@ -1,28 +1,28 @@
-# Bowerly Terms of Use
+# Billfold Finch Terms of Use
 
 Last updated: 15 December 2026
 
-These terms apply to the Bowerly mobile application ("the app"). By installing or using the app you agree to them. If you do not agree, please do not use the app.
+These terms apply to the Billfold Finch mobile application ("the app"). By installing or using the app you agree to them. If you do not agree, please do not use the app.
 
-## What Bowerly is
+## What Billfold Finch is
 
-Bowerly is a personal tracker for bills, subscriptions and due dates. It estimates costs from the information you enter. It has no access to your bank or provider accounts. Checklist entries and overdue dates reflect only your own records.
+Billfold Finch is a personal tracker for bills, subscriptions and due dates. It estimates costs from the information you enter. It has no access to your bank or provider accounts. Checklist entries and overdue dates reflect only your own records.
 
 ## Licence
 
 You are granted a personal, non-transferable, non-exclusive licence to use the app on devices you own or control, subject to the rules of the app store you downloaded it from. You may not copy, modify, reverse engineer, resell or redistribute the app except where the law expressly allows it.
 
-## Bowerly Pro
+## Billfold Finch Pro
 
-Bowerly Pro is a single purchase that removes adverts and unlocks additional features. It has no recurring fee. The purchase is processed by Apple or Google under their terms, and refunds are handled by them according to their policies. You can restore Pro on any device signed in to the same store account using "Restore purchases" in the app.
+Billfold Finch Pro is a single purchase that removes adverts and unlocks additional features. It has no recurring fee. The purchase is processed by Apple or Google under their terms, and refunds are handled by them according to their policies. You can restore Pro on any device signed in to the same store account using "Restore purchases" in the app.
 
 ## Accuracy and estimates
 
-Totals, projections and reminders are calculated from the dates, amounts and schedules you enter. Monthly and yearly figures for non-monthly cycles, and amounts for bills you mark as varying, are estimates. Bowerly is not financial, tax or legal advice and is no substitute for checking your statements. You are responsible for cancelling services you no longer want with the providers themselves; a reminder from Bowerly does not cancel anything.
+Totals, projections and reminders are calculated from the dates, amounts and schedules you enter. Monthly and yearly figures for non-monthly cycles, and amounts for bills you mark as varying, are estimates. Billfold Finch is not financial, tax or legal advice and is no substitute for checking your statements. You are responsible for cancelling services you no longer want with the providers themselves; a reminder from Billfold Finch does not cancel anything.
 
 ## Reminders
 
-Reminders rely on your device's notification system and settings. Delivery can be delayed or prevented by low-power modes, system restrictions, device restarts or permissions you have withheld. Do not rely on Bowerly as your only safeguard against missed deadlines or unwanted renewals. Late fees and other costs remain your responsibility.
+Reminders rely on your device's notification system and settings. Delivery can be delayed or prevented by low-power modes, system restrictions, device restarts or permissions you have withheld. Do not rely on Billfold Finch as your only safeguard against missed deadlines or unwanted renewals. Late fees and other costs remain your responsibility.
 
 ## Your data
 
@@ -38,7 +38,7 @@ The app is provided "as is" and "as available", without warranties of any kind, 
 
 ## Limitation of liability
 
-To the fullest extent permitted by law, the developer is not liable for any indirect, incidental, special or consequential loss, including costs from services you did not cancel, arising from your use of or inability to use the app. Where liability cannot be excluded, it is limited to your original Bowerly Pro purchase amount, if any.
+To the fullest extent permitted by law, the developer is not liable for any indirect, incidental, special or consequential loss, including costs from services you did not cancel, arising from your use of or inability to use the app. Where liability cannot be excluded, it is limited to your original Billfold Finch Pro purchase amount, if any.
 
 ## Changes
 

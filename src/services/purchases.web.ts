@@ -44,7 +44,7 @@ export async function refreshPurchases(): Promise<StoreStatus> {
 
 export async function fetchProOffer(): Promise<ProOffer | null> {
   const preview = storePreview();
-  return preview ? { priceString: preview.priceString, productId: 'subtally_pro_lifetime', title: 'Bowerly Pro' } : null;
+  return preview ? { priceString: preview.priceString, productId: 'subtally_pro_lifetime', title: 'Billfold Finch Pro' } : null;
 }
 
 export async function purchasePro(): Promise<PurchaseOutcome> {

@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Bowerly",
+    "name": "Billfold Finch",
     "slug": "subtally",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "scheme": "subtally",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F6F5F0",
-    "primaryColor": "#1F7A5C",
+    "backgroundColor": "#FFFDF5",
+    "primaryColor": "#175642",
     "description": "Track bills and subscriptions, check off due dates and get reminders. Works offline without an account. Optional Pro upgrade.",
     "ios": {
       "bundleIdentifier": "com.tyjcraw.subtally",
@@ -16,7 +16,7 @@
       "appStoreUrl": "https://apps.apple.com/app/id6827302207",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSUserTrackingUsageDescription": "Bowerly shows a small ad to free users. Allowing tracking lets those ads be more relevant. Your bills and subscriptions never leave your device either way."
+        "NSUserTrackingUsageDescription": "Billfold Finch shows a small ad to free users. Allowing tracking lets those ads be more relevant. Your bills and subscriptions never leave your device either way."
       },
       "privacyManifests": {
         "NSPrivacyTracking": false,
@@ -62,7 +62,7 @@
       "package": "com.tyjcraw.subtally",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.tyjcraw.subtally",
       "adaptiveIcon": {
-        "backgroundColor": "#1F7A5C",
+        "backgroundColor": "#175642",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -93,7 +93,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain",
-          "backgroundColor": "#F6F5F0",
+          "backgroundColor": "#FFFDF5",
           "dark": {
             "image": "./assets/splash-icon-dark.png",
             "backgroundColor": "#0F1613"
@@ -104,7 +104,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#1F7A5C",
+          "color": "#175642",
           "defaultChannel": "renewals",
           "enableRemoteNotifications": false
         }
@@ -114,7 +114,7 @@
         {
           "androidAppId": "ca-app-pub-3940256099942544~3347511713",
           "iosAppId": "ca-app-pub-6745854970750685~1639195277",
-          "userTrackingUsageDescription": "Bowerly shows a small ad to free users. Allowing tracking lets those ads be more relevant. Your bills and subscriptions never leave your device either way.",
+          "userTrackingUsageDescription": "Billfold Finch shows a small ad to free users. Allowing tracking lets those ads be more relevant. Your bills and subscriptions never leave your device either way.",
           "delayAppMeasurementInit": true,
           "skAdNetworkItems": [
             "cstr6suwn9.skadnetwork",
@@ -165,7 +165,7 @@
       [
         "expo-tracking-transparency",
         {
-          "userTrackingPermission": "Bowerly shows a small ad to free users. Allowing tracking lets those ads be more relevant. Your bills and subscriptions never leave your device either way."
+          "userTrackingPermission": "Billfold Finch shows a small ad to free users. Allowing tracking lets those ads be more relevant. Your bills and subscriptions never leave your device either way."
         }
       ],
       "expo-asset",

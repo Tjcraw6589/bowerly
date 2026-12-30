@@ -22,16 +22,16 @@ export interface ThemeColors {
   proSoft: string;
 }
 
-// Bowerly palette: a deep "nest" green as the primary, warm sand neutrals, straw amber for Pro.
+// Billfold Finch palette: a deep "nest" green as the primary, warm sand neutrals, straw amber for Pro.
 export const lightColors: ThemeColors = {
-  background: '#F6F5F0',
+  background: '#FFFDF5',
   surface: '#FFFFFF',
   surfaceAlt: '#ECEFEA',
-  text: '#14201A',
+  text: '#17372F',
   textMuted: '#5B6B63',
   textFaint: '#97A59D',
   border: '#E0E5DF',
-  primary: '#1F7A5C',
+  primary: '#175642',
   onPrimary: '#FFFFFF',
   primarySoft: '#DCF0E6',
   success: '#16A34A',
@@ -49,13 +49,13 @@ export const lightColors: ThemeColors = {
 
 export const darkColors: ThemeColors = {
   background: '#0F1613',
-  surface: '#182019',
+  surface: '#16352D',
   surfaceAlt: '#222C25',
   text: '#F2F5F1',
   textMuted: '#A6B3AA',
   textFaint: '#6F7D74',
   border: '#2B372F',
-  primary: '#4CC39A',
+  primary: '#FFDC74',
   onPrimary: '#0F1613',
   primarySoft: '#1C3A2E',
   success: '#4ADE80',
@@ -71,8 +71,8 @@ export const darkColors: ThemeColors = {
   proSoft: '#3A2E12',
 };
 
-export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
-export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 } as const;
+export const spacing = { xs: 4, sm: 4, md: 7, lg: 10, xl: 14, xxl: 32 } as const;
+export const radius = { sm: 4, md: 7, lg: 10, xl: 14, pill: 999 } as const;
 
 export const typography = {
   title: { fontSize: 30, fontWeight: '800', letterSpacing: -0.5, lineHeight: 36 },

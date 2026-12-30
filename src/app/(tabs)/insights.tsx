@@ -185,7 +185,7 @@ export default function InsightsScreen() {
         <Ionicons name="information-circle-outline" size={16} color={colors.textMuted} style={{ marginRight: spacing.xs }} />
         <AppText variant="caption" tone="muted" style={styles.flex}>
           Totals cover active bills and subscriptions in {currency}, using the typical amount for bills that vary. Free trials are excluded
-          until they convert; other currencies are listed separately because Bowerly never looks up exchange rates.
+          until they convert; other currencies are listed separately because Billfold Finch never looks up exchange rates.
         </AppText>
       </View>
     </Screen>

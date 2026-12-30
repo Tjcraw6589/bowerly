@@ -1,4 +1,4 @@
-# Bowerly — store listing copy and assets
+# Billfold Finch — store listing copy and assets
 
 Everything below fits each store's field limits (counts are given per field). Paste as-is.
 
@@ -6,7 +6,7 @@ Everything below fits each store's field limits (counts are given per field). Pa
 
 | Field | Value |
 |-------|-------|
-| App name | Bowerly (App Store name: "Bowerly: Bill Tracker" from 1.1) |
+| App name | Billfold Finch (App Store name: "Billfold Finch: Bill Tracker" from 1.1) |
 | iOS bundle identifier | `com.tyjcraw.subtally` (internal only, never shown to users; it cannot be changed after the first upload) |
 | Android package | `com.tyjcraw.subtally` |
 | Version | 1.1.0 (1.0.0 released 9 Nov 2026) |
@@ -20,13 +20,13 @@ Everything below fits each store's field limits (counts are given per field). Pa
 | Marketing URL | https://tjcraw6589.github.io/bowerly/ (AdMob reads the developer website from this field and looks for https://tjcraw6589.github.io/app-ads.txt, served by the `Tjcraw6589/tjcraw6589.github.io` repository) |
 | Support email | tyjcraw@gmail.com |
 
-The name "Bowerly" was checked against the App Store on 26 October 2026 and no app uses it.
+The name "Billfold Finch" was checked against the App Store on 26 October 2026 and no app uses it.
 
 ## Apple App Store
 
 **Name** (30 max, 21 used; from 1.1)
 ```
-Bowerly: Bill Tracker
+Billfold Finch: Bill Tracker
 ```
 
 **Subtitle** (30 max, 29 used; from 1.1)
@@ -44,7 +44,7 @@ reminder,due,organizer,checklist,recurring,rent,utility,renewal,expense,planner,
 
 **Description**
 
-Bowerly keeps your bills and subscriptions in one list. See upcoming dates and estimated costs, even when you are offline. No bank login. No account.
+Billfold Finch keeps your bills and subscriptions in one list. See upcoming dates and estimated costs, even when you are offline. No bank login. No account.
 
 YOUR DUE DATES
 • Add rent, utilities, insurance and subscriptions with a name, amount and date.
@@ -55,13 +55,13 @@ YOUR DUE DATES
 REMINDERS AND TOTALS
 • Set reminders for the due date or 1, 3 or 7 days before. Get an alert before a free trial ends.
 • See estimated monthly and yearly totals, with bills and subscriptions shown separately.
-• Enter a typical amount for costs that vary. Bowerly keeps different currencies separate.
+• Enter a typical amount for costs that vary. Billfold Finch keeps different currencies separate.
 
 FREE AND PRO
-Track up to 10 active items for free. Bowerly Pro is a single purchase with no recurring fee. Pro removes ads and includes unlimited items, spending by category, a 12 month outlook, custom categories and CSV import and export. Restore Pro with the same App Store account.
+Track up to 10 active items for free. Billfold Finch Pro is a single purchase with no recurring fee. Pro removes ads and includes unlimited items, spending by category, a 12 month outlook, custom categories and CSV import and export. Restore Pro with the same App Store account.
 
 PRIVACY
-Bowerly is a tracker. It records only what you enter and never connects to your bank or changes your services. Your list stays on your device unless you export it. The free version shows banner ads.
+Billfold Finch is a tracker. It records only what you enter and never connects to your bank or changes your services. Your list stays on your device unless you export it. The free version shows banner ads.
 
 Support is available at tyjcraw@gmail.com.
 
@@ -70,7 +70,7 @@ Support is available at tyjcraw@gmail.com.
 • Choose a checklist or a simple schedule for each bill. Check off due dates and undo changes in your list.
 • See deadlines and estimated totals more clearly. Reminders and spreadsheets use the same tracking terms.
 • Updated schedules keep your previous checkmarks. Reminders now refresh when you return to the app.
-• Older Bowerly spreadsheets still import.
+• Older Billfold Finch spreadsheets still import.
 • Pro is easier to restore if the store is unavailable.
 
 **App Privacy (nutrition labels)**
@@ -92,10 +92,10 @@ Not collected: contact info, financial info (the app never sees card or bank dat
 | Field | Value |
 |-------|-------|
 | Type | Non-Consumable |
-| Reference name | Bowerly Pro |
+| Reference name | Billfold Finch Pro |
 | Product ID | `subtally_pro_lifetime` (internal, cannot be changed) |
 | Price | USD 4.99 (Apple sets the other countries automatically) |
-| Display name | Bowerly Pro |
+| Display name | Billfold Finch Pro |
 | Description (45 max, 35 used) | Remove ads, unlimited bills, export |
 | Review notes | One-time unlock. Open Settings → "See Pro" → "Unlock Pro" with a sandbox account. After purchase the banner disappears, the Insights tab shows the category and timeline charts, and Settings → Export/Import/Manage categories open instead of showing the Pro screen. |
 
@@ -103,7 +103,7 @@ Not collected: contact info, financial info (the app never sees card or bank dat
 
 **App name** (30 max)
 ```
-Bowerly: Bills & Subscriptions
+Billfold Finch: Bills & Subscriptions
 ```
 
 **Short description** (80 max)
@@ -120,7 +120,7 @@ Track bills and subscriptions offline. Check off dates and set reminders.
 | App category | Finance |
 | Tags | Budgeting, Personal finance, Productivity |
 | Contains ads | Yes |
-| In-app products | Yes: `subtally_pro_lifetime` (one-time, "Bowerly Pro") |
+| In-app products | Yes: `subtally_pro_lifetime` (one-time, "Billfold Finch Pro") |
 | Content rating (IARC) | Answer "No" to every content question; result Everyone / PEGI 3 |
 | Target audience | 18 and over |
 | Financial features | None (it does not move money or offer loans; answer "My app doesn't provide any financial features") |

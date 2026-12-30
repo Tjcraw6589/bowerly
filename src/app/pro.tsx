@@ -28,13 +28,13 @@ import { useTheme } from '@/theme/useTheme';
 const HEADLINES: Record<string, { title: string; body: string }> = {
   limit: {
     title: 'Keep every bill in one place',
-    body: `Free Bowerly tracks up to ${FREE_ACTIVE_LIMIT} active bills and subscriptions. Pro removes the limit for good.`,
+    body: `Free Billfold Finch tracks up to ${FREE_ACTIVE_LIMIT} active bills and subscriptions. Pro removes the limit for good.`,
   },
   export: { title: 'Take your data anywhere', body: 'Export every bill and subscription to a CSV you can open in any spreadsheet.' },
   import: { title: 'Bring your data in', body: 'Import bills and subscriptions from a spreadsheet or another tracker in seconds.' },
   categories: { title: 'Organise it your way', body: 'Create, rename and recolour categories to match how you think about your spending.' },
   insights: { title: 'See the full picture', body: 'See spending by category and plan the next 12 months.' },
-  general: { title: 'Bowerly Pro', body: 'Track unlimited bills, see the next 12 months and remove ads with one purchase.' },
+  general: { title: 'Billfold Finch Pro', body: 'Track unlimited bills, see the next 12 months and remove ads with one purchase.' },
 };
 
 const FEATURES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: string }[] = [

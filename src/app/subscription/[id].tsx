@@ -289,7 +289,7 @@ export default function SubscriptionDetailScreen() {
       <ConfirmSheet
         visible={confirm === 'cancel'}
         title={`Mark ${sub.name} as cancelled?`}
-        message="Bowerly keeps it in your history, stops the reminders and leaves it out of your totals."
+        message="Billfold Finch keeps it in your history, stops the reminders and leaves it out of your totals."
         confirmLabel="Mark cancelled"
         onConfirm={() => changeStatus('cancelled')}
         onCancel={() => setConfirm(null)}

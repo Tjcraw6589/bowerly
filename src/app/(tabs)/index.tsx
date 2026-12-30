@@ -91,7 +91,7 @@ export default function BillsScreen() {
           <EmptyState
             emoji="🪺"
             title="Nothing tracked yet"
-            body="Add rent, utilities, insurance, loans, your phone plan and every subscription. Bowerly reminds you before each one is due."
+            body="Add rent, utilities, insurance, loans, your phone plan and every subscription. Billfold Finch reminds you before each one is due."
             actionLabel="Add your first bill"
             onAction={onAdd}
             testID="empty-state"
